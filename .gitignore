@@ -1,29 +1,30 @@
-# Build directories
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles
+CMakeScripts
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps
+**/.DS_Store
 
-# JUCE
-JuceLibraryCode/
-*.jucer.bak
+# It's nice to have the Builds folder exist, to remind us where it is
+Builds/*
+!Builds/.gitkeep
 
-# Node/React
-ui/node_modules/
-ui/dist/
-ui/.vite/
+# This should never exist
+Install/*
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+# Running CTest makes a bunch o junk
+Testing
 
-# OS
-.DS_Store
-Thumbs.db
+# IDE config
+.idea
 
-# Compiled
-*.o
-*.obj
-*.so
-*.dylib
-*.dll
-*.vst3
-*.component
+# clion cmake builds
+cmake-build-debug
+cmake-build-release
+cmake-build-relwithdebinfo
+packaging/Output/*

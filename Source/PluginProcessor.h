@@ -1,7 +1,7 @@
 /*
   ==============================================================================
     Moog-Style VST Synthesizer
-    
+
     A vintage Moog-inspired subtractive synthesizer plugin featuring:
     - 3 oscillator waveforms (Sine, Saw, Square)
     - Resonant low-pass filter
@@ -47,7 +47,7 @@ public:
 
     juce::AudioProcessorValueTreeState& getValueTreeState() { return apvts; }
     juce::MidiMessageCollector& getMidiMessageCollector() { return midiCollector; }
-    
+
     // Audio buffer for visualization
     juce::AudioBuffer<float>& getVisualizationBuffer() { return visualizationBuffer; }
 
@@ -56,7 +56,7 @@ private:
     juce::Synthesiser synth;
     juce::AudioProcessorValueTreeState apvts;
     juce::MidiMessageCollector midiCollector;
-    
+
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MoogVSTAudioProcessor)
