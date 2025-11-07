@@ -1,7 +1,4 @@
 # Build directories
-build/
-Builds/
-cmake-build-*/
 
 # JUCE
 JuceLibraryCode/

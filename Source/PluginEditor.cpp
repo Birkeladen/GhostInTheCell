@@ -854,8 +854,18 @@ void MoogVSTAudioProcessorEditor::resized()
     auto keyboardArea = bounds.removeFromBottom(100);
     keyboardComponent.setBounds(keyboardArea.reduced(10, 10));
     
-    // The remaining area is for the background and UI elements
-    // (knob positioning stays the same relative to background)
+    // Position the intensity knob in the bottom-right corner (visible and accessible)
+    int knobSize = 120;
+    int margin = 20;
+    ghostIntensitySlider.setBounds(bounds.getWidth() - knobSize - margin, 
+                                    bounds.getHeight() - knobSize - margin - 100, // Above keyboard
+                                    knobSize, knobSize);
+    
+    // Position label below knob
+    ghostIntensityLabel.setBounds(ghostIntensitySlider.getX() - 20,
+                                   ghostIntensitySlider.getBottom() + 5,
+                                   ghostIntensitySlider.getWidth() + 40,
+                                   20);
 }
 
 void MoogVSTAudioProcessorEditor::pushNextSampleIntoFifo(float sample)
