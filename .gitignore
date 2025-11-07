@@ -1,0 +1,32 @@
+# Build directories
+build/
+Builds/
+cmake-build-*/
+
+# JUCE
+JuceLibraryCode/
+*.jucer.bak
+
+# Node/React
+ui/node_modules/
+ui/dist/
+ui/.vite/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Compiled
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.vst3
+*.component

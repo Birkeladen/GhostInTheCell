@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Auto Code Documentation",
+  "description": "Automatically reads saved files and generates/updates a summary in code_notes.txt with file path, main classes/functions, their purposes, and external dependencies",
+  "version": "1",
+  "when": {
+    "type": "fileCreated",
+    "patterns": [
+      "**/*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Read the changed file and analyze its contents. Create a summary that includes:\n1. The file path\n2. All main classes and functions defined in the file\n3. A short purpose description for each class/function\n4. External dependencies and libraries used\n\nThen, append or update this summary in the code_notes.txt file in the root directory. Organize the content with a clear section header for this file. If a section for this file already exists, update it rather than duplicating it.\nmaintaining an organized summary in code_notes.txt"
+  }
+}
