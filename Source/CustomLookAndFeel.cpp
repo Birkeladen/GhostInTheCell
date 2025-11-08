@@ -19,6 +19,9 @@ void MoogLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int wid
     float size = radius * 2.0f;
     juce::Rectangle<float> dest (centreX - size * 0.5f, centreY - size * 0.5f, size, size);
 
+    // Note: drop shadow for the knob is applied via a DropShadowEffect on the component (set in the editor).
+    // The LookAndFeel should only draw the knob image itself.
+
     // Prepare an affine transform: move to centre, rotate, move back
     juce::AffineTransform transform = juce::AffineTransform::translation (-knobImage.getWidth() * 0.5f, -knobImage.getHeight() * 0.5f)
                                           .scaled (dest.getWidth() / (float) knobImage.getWidth(), dest.getHeight() / (float) knobImage.getHeight())
@@ -54,5 +57,26 @@ void MoogLookAndFeel::drawComboBox (juce::Graphics& g, int width, int height, bo
 
 juce::Font MoogLookAndFeel::getLabelFont (juce::Label& label)
 {
-    return juce::Font (11.0f, juce::Font::bold);
+    return juce::Font (24.0f, juce::Font::bold);
+}
+
+// Centralized label drawing - draws optional glow behind the label text and then the text
+void MoogLookAndFeel::drawLabel(juce::Graphics& g, juce::Label& label)
+{
+    auto bounds = label.getLocalBounds().toFloat();
+    juce::String text = label.getText();
+    auto justification = label.getJustificationType();
+
+    // Early out if empty
+    if (text.isEmpty())
+    {
+        return;
+    }
+
+    // Use the label's font and draw the text normally. Any glow should be applied via a DropShadowEffect
+    // attached to the component (set in the editor) rather than drawn in the LookAndFeel.
+    g.setFont (getLabelFont(label));
+    juce::Colour mainColour = label.findColour (juce::Label::textColourId);
+    g.setColour (mainColour);
+    g.drawText (text, bounds.toNearestInt(), justification, true);
 }

@@ -19,6 +19,9 @@ public:
 
     juce::Font getLabelFont(juce::Label& label) override;
 
+    // Centralized label drawing so we can apply a glow effect to all Labels
+    void drawLabel(juce::Graphics& g, juce::Label& label) override;
+
 private:
     // Holds the compiled-in knob image (loaded from BinaryData in the .cpp constructor)
     juce::Image knobImage;

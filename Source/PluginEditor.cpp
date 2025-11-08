@@ -43,15 +43,52 @@ MoogVSTAudioProcessorEditor::MoogVSTAudioProcessorEditor(MoogVSTAudioProcessor& 
     // Setup THE ONE KNOB - Intensity (smooth drag, snap on release)
     ghostIntensitySlider.setSliderStyle(juce::Slider::RotaryHorizontalVerticalDrag);
     ghostIntensitySlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
-    ghostIntensitySlider.setLookAndFeel(&moogLookAndFeel);
     ghostIntensitySlider.setRange(0.0, 1.0, 0.0); // Smooth continuous range
     ghostIntensitySlider.setValue(0.0);
     addAndMakeVisible(ghostIntensitySlider);
 
     ghostIntensityLabel.setText("INTENSITY", juce::dontSendNotification);
     ghostIntensityLabel.setJustificationType(juce::Justification::centred);
-    ghostIntensityLabel.setColour(juce::Label::textColourId, juce::Colour(0xff8744F2));
-    ghostIntensityLabel.setFont(juce::Font(18.0f, juce::Font::bold));
+    ghostIntensityLabel.setColour(juce::Label::textColourId, juce::Colour(0xff6EFAEE));
+
+    // Create shared DropShadowEffect for labels (glow) and for knob (subtle black drop shadow)
+    labelGlowEffect = std::make_unique<juce::DropShadowEffect>();
+    {
+        // Configure glow: colored, large radius, zero offset to make it a glow rather than a directional shadow
+        juce::DropShadow ds (juce::Colour (0xff6EFAEE), 60, juce::Point<int> (0, 0));
+        labelGlowEffect->setShadowProperties (ds);
+    }
+
+    knobShadowEffect = std::make_unique<juce::DropShadowEffect>();
+    {
+        // Configure knob shadow: black, small radius, slight offset for drop shadow
+        juce::DropShadow ds (juce::Colours::black.withAlpha (0.75f), 10, juce::Point<int> (5, 5));
+        knobShadowEffect->setShadowProperties (ds);
+    }
+
+    // Apply effects to components
+    ghostIntensityLabel.setComponentEffect (labelGlowEffect.get());
+    ghostIntensitySlider.setComponentEffect (knobShadowEffect.get());
+
+    // Also apply label glow to all existing Label children (recursively) so the glow becomes a style for all labels
+    std::function<void(juce::Component*)> applyLabelGlowRecursively;
+    applyLabelGlowRecursively = [&](juce::Component* comp)
+    {
+        if (auto* lbl = dynamic_cast<juce::Label*>(comp))
+            lbl->setComponentEffect(labelGlowEffect.get());
+
+        for (int i = 0; i < comp->getNumChildComponents(); ++i)
+            applyLabelGlowRecursively(comp->getChildComponent(i));
+    };
+
+    // Start from this editor
+    applyLabelGlowRecursively(this);
+
+    // Optionally cache the label to speed up the glow rendering (recommended for static labels)
+    ghostIntensityLabel.setBufferedToImage(true);
+    // Buffer the slider as well so the DropShadowEffect can work reliably on its rendered image
+    ghostIntensitySlider.setBufferedToImage(true);
+
     addAndMakeVisible(ghostIntensityLabel);
 
     // Add mouse listener to snap on release with smooth animation
@@ -210,6 +247,19 @@ MoogVSTAudioProcessorEditor::~MoogVSTAudioProcessorEditor()
 {
     stopTimer();
     ghostFrames.clear();
+
+    // Clear component effects before resetting look-and-feel so effects don't point to freed memory
+    // Remove knob shadow where applied
+    if (ghostIntensitySlider.getComponentEffect() == knobShadowEffect.get())
+        ghostIntensitySlider.setComponentEffect(nullptr);
+
+    if (ghostIntensityLabel.getComponentEffect() == labelGlowEffect.get())
+        ghostIntensityLabel.setComponentEffect(nullptr);
+
+    // Reset effect ownership
+    labelGlowEffect.reset();
+    knobShadowEffect.reset();
+
     setLookAndFeel(nullptr);
 }
 
@@ -914,17 +964,11 @@ void MoogVSTAudioProcessorEditor::resized()
     keyboardComponent.setBounds(keyboardArea.reduced(10, 10));
 
     // Position the intensity knob in the bottom-right corner (visible and accessible)
-    int knobSize = 120;
-    int margin = 20;
-    ghostIntensitySlider.setBounds(bounds.getWidth() - knobSize - margin,
-                                    bounds.getHeight() - knobSize - margin - 100, // Above keyboard
-                                    knobSize, knobSize);
+    int knobSize = 200;
+    int margin = 60;
 
-    // Position label below knob
-    ghostIntensityLabel.setBounds(ghostIntensitySlider.getX() - 20,
-                                   ghostIntensitySlider.getBottom() + 5,
-                                   ghostIntensitySlider.getWidth() + 40,
-                                   20);
+    ghostIntensitySlider.setBounds (margin, margin, knobSize, knobSize);
+    ghostIntensityLabel.setBounds (ghostIntensitySlider.getX() - 20, ghostIntensitySlider.getBottom() + 5, ghostIntensitySlider.getWidth() + 40, 40);
 }
 
 void MoogVSTAudioProcessorEditor::pushNextSampleIntoFifo(float sample)
