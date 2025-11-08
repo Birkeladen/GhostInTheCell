@@ -44,14 +44,6 @@ MoogVSTAudioProcessorEditor::MoogVSTAudioProcessorEditor(MoogVSTAudioProcessor& 
     ghostIntensityLabel.setJustificationType(juce::Justification::centred);
     ghostIntensityLabel.setColour(juce::Label::textColourId, juce::Colour(0xff6EFAEE));
 
-    // Create shared DropShadowEffect for labels (glow) and for knob (subtle black drop shadow)
-    labelGlowEffect = std::make_unique<juce::DropShadowEffect>();
-    {
-        // Configure glow: colored, large radius, zero offset to make it a glow rather than a directional shadow
-        juce::DropShadow ds (juce::Colour (0x336EFAEE), 5, juce::Point<int> (0, 0));
-        labelGlowEffect->setShadowProperties (ds);
-    }
-
     knobShadowEffect = std::make_unique<juce::DropShadowEffect>();
     {
         // Configure knob shadow: black, small radius, slight offset for drop shadow
@@ -60,7 +52,7 @@ MoogVSTAudioProcessorEditor::MoogVSTAudioProcessorEditor(MoogVSTAudioProcessor& 
     }
 
     glowEffect.setGlowProperties (5.0f,               // The blur radius
-                                    juce::Colours::cyan, // The glow colour
+                                    juce::Colour (0x996EFAEE), // The glow colour
                                     { 0, 0 });
 
 
@@ -236,11 +228,7 @@ MoogVSTAudioProcessorEditor::~MoogVSTAudioProcessorEditor()
     if (ghostIntensitySlider.getComponentEffect() == knobShadowEffect.get())
         ghostIntensitySlider.setComponentEffect(nullptr);
 
-    if (ghostIntensityLabel.getComponentEffect() == labelGlowEffect.get())
-        ghostIntensityLabel.setComponentEffect(nullptr);
-
     // Reset effect ownership
-    labelGlowEffect.reset();
     knobShadowEffect.reset();
 
     setLookAndFeel(nullptr);
