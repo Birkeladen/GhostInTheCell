@@ -55,38 +55,28 @@ MoogVSTAudioProcessorEditor::MoogVSTAudioProcessorEditor(MoogVSTAudioProcessor& 
     labelGlowEffect = std::make_unique<juce::DropShadowEffect>();
     {
         // Configure glow: colored, large radius, zero offset to make it a glow rather than a directional shadow
-        juce::DropShadow ds (juce::Colour (0xff6EFAEE), 60, juce::Point<int> (0, 0));
+        juce::DropShadow ds (juce::Colour (0xff6EFAEE), 30, juce::Point<int> (0, 0));
         labelGlowEffect->setShadowProperties (ds);
     }
 
     knobShadowEffect = std::make_unique<juce::DropShadowEffect>();
     {
         // Configure knob shadow: black, small radius, slight offset for drop shadow
-        juce::DropShadow ds (juce::Colours::black.withAlpha (0.75f), 10, juce::Point<int> (5, 5));
+        juce::DropShadow ds (juce::Colours::black.withAlpha (0.75f), 20, juce::Point<int> (5, 5));
         knobShadowEffect->setShadowProperties (ds);
     }
 
+    glowEffect.setGlowProperties (5.0f,               // The blur radius
+                                    juce::Colours::cyan, // The glow colour
+                                    { 0, 0 });
+
+
+
     // Apply effects to components
-    ghostIntensityLabel.setComponentEffect (labelGlowEffect.get());
+    ghostIntensityLabel.setComponentEffect (&glowEffect);
     ghostIntensitySlider.setComponentEffect (knobShadowEffect.get());
 
-    // Also apply label glow to all existing Label children (recursively) so the glow becomes a style for all labels
-    std::function<void(juce::Component*)> applyLabelGlowRecursively;
-    applyLabelGlowRecursively = [&](juce::Component* comp)
-    {
-        if (auto* lbl = dynamic_cast<juce::Label*>(comp))
-            lbl->setComponentEffect(labelGlowEffect.get());
-
-        for (int i = 0; i < comp->getNumChildComponents(); ++i)
-            applyLabelGlowRecursively(comp->getChildComponent(i));
-    };
-
-    // Start from this editor
-    applyLabelGlowRecursively(this);
-
-    // Optionally cache the label to speed up the glow rendering (recommended for static labels)
     ghostIntensityLabel.setBufferedToImage(true);
-    // Buffer the slider as well so the DropShadowEffect can work reliably on its rendered image
     ghostIntensitySlider.setBufferedToImage(true);
 
     addAndMakeVisible(ghostIntensityLabel);
