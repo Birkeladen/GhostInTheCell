@@ -51,14 +51,15 @@ MoogVSTAudioProcessorEditor::MoogVSTAudioProcessorEditor(MoogVSTAudioProcessor& 
         knobShadowEffect->setShadowProperties (ds);
     }
 
-    glowEffect.setGlowProperties (5.0f,               // The blur radius
+    glowEffect = std::make_unique<juce::GlowEffect>();
+    glowEffect->setGlowProperties (5.0f,               // The blur radius
                                     juce::Colour (0x996EFAEE), // The glow colour
                                     { 0, 0 });
 
 
 
     // Apply effects to components
-    ghostIntensityLabel.setComponentEffect (&glowEffect);
+    ghostIntensityLabel.setComponentEffect (glowEffect.get());
     ghostIntensitySlider.setComponentEffect (knobShadowEffect.get());
 
     ghostIntensityLabel.setBufferedToImage(true);
@@ -228,8 +229,13 @@ MoogVSTAudioProcessorEditor::~MoogVSTAudioProcessorEditor()
     if (ghostIntensitySlider.getComponentEffect() == knobShadowEffect.get())
         ghostIntensitySlider.setComponentEffect(nullptr);
 
+    // Remove glow effect where applied
+    if (ghostIntensityLabel.getComponentEffect() == glowEffect.get())
+        ghostIntensityLabel.setComponentEffect(nullptr);
+
     // Reset effect ownership
     knobShadowEffect.reset();
+    glowEffect.reset();
 
     setLookAndFeel(nullptr);
 }

@@ -32,7 +32,7 @@ private:
 
     // Drop shadow / glow effects owned by the editor so we can share them across components
     std::unique_ptr<juce::DropShadowEffect> knobShadowEffect;
-    juce::GlowEffect glowEffect;
+    std::unique_ptr<juce::GlowEffect> glowEffect;
 
     // Image sequence for ghost animation
     std::vector<juce::Image> ghostFrames;
