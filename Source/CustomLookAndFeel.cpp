@@ -9,7 +9,7 @@ MoogLookAndFeel::MoogLookAndFeel()
 
     // Create a Typeface from the compiled-in font data, then construct a Font using FontOptions
     auto creepsterTypeface = juce::Typeface::createSystemTypefaceFor (BinaryData::creepster_ttf, BinaryData::creepster_ttfSize);
-    creepsterFont = juce::Font (juce::FontOptions().withTypeface (creepsterTypeface).withHeight (32.0f));
+    creepsterFont = juce::Font (juce::FontOptions (creepsterTypeface).withHeight (32.0f));
 
 }
 
