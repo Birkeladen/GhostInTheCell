@@ -17,23 +17,16 @@ MoogVSTAudioProcessorEditor::MoogVSTAudioProcessorEditor(MoogVSTAudioProcessor& 
     barsImage = juce::ImageCache::getFromMemory (BinaryData::Bars_png, BinaryData::Bars_pngSize);
     spectrumImage = juce::ImageCache::getFromMemory (BinaryData::Spectrum_png, BinaryData::Spectrum_pngSize);
 
-    // Set window size based on background image (scaled down to fit screen)
-    if (backgroundImage.isValid())
-    {
-        // Scale down the 4096x2464 image to a reasonable size
-        float scale = 0.3f; // 30% of original = ~1229x739
-        int width = static_cast<int>(backgroundImage.getWidth() * scale);
-        int height = static_cast<int>(backgroundImage.getHeight() * scale);
+    // Scale down the 4096x2464 image to a reasonable size
+    float scale = 0.3f; // 30% of original = ~1229x739
+    int width = static_cast<int> (backgroundImage.getWidth() * scale);
+    int height = static_cast<int> (backgroundImage.getHeight() * scale);
 
-        // Add extra space for keyboard at the bottom
-        int keyboardHeight = 100;
-        setSize(width, height + keyboardHeight);
-    }
-    else
-    {
-        setSize(600, 700); // Fallback size
-    }
+    // Add extra space for keyboard at the bottom
+    int keyboardHeight = 100;
+    setSize (width, height + keyboardHeight);
 
+    // Setup theme
     setLookAndFeel(&moogLookAndFeel);
 
     // Setup MIDI keyboard
@@ -55,7 +48,7 @@ MoogVSTAudioProcessorEditor::MoogVSTAudioProcessorEditor(MoogVSTAudioProcessor& 
     labelGlowEffect = std::make_unique<juce::DropShadowEffect>();
     {
         // Configure glow: colored, large radius, zero offset to make it a glow rather than a directional shadow
-        juce::DropShadow ds (juce::Colour (0xff6EFAEE), 30, juce::Point<int> (0, 0));
+        juce::DropShadow ds (juce::Colour (0x336EFAEE), 5, juce::Point<int> (0, 0));
         labelGlowEffect->setShadowProperties (ds);
     }
 

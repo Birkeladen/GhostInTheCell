@@ -25,4 +25,5 @@ public:
 private:
     // Holds the compiled-in knob image (loaded from BinaryData in the .cpp constructor)
     juce::Image knobImage;
+    juce::Font creepsterFont;
 };

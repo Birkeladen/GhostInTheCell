@@ -6,6 +6,11 @@ MoogLookAndFeel::MoogLookAndFeel()
     setColour (juce::ResizableWindow::backgroundColourId, juce::Colour (0xff0a0a0f));
 
     knobImage = juce::ImageCache::getFromMemory (BinaryData::knob_png, BinaryData::knob_pngSize);
+
+    // Create a Typeface from the compiled-in font data, then construct a Font using FontOptions
+    auto creepsterTypeface = juce::Typeface::createSystemTypefaceFor (BinaryData::creepster_ttf, BinaryData::creepster_ttfSize);
+    creepsterFont = juce::Font (juce::FontOptions().withTypeface (creepsterTypeface).withHeight (32.0f));
+
 }
 
 void MoogLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height, float sliderPos, float rotaryStartAngle, float rotaryEndAngle, juce::Slider& slider)
@@ -57,7 +62,7 @@ void MoogLookAndFeel::drawComboBox (juce::Graphics& g, int width, int height, bo
 
 juce::Font MoogLookAndFeel::getLabelFont (juce::Label& label)
 {
-    return juce::Font (24.0f, juce::Font::bold);
+    return creepsterFont;
 }
 
 // Centralized label drawing - draws optional glow behind the label text and then the text
