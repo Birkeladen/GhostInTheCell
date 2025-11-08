@@ -1,4 +1,3 @@
-// ...existing code...
 #pragma once
 
 #include <juce_gui_basics/juce_gui_basics.h>
@@ -19,5 +18,8 @@ public:
                      juce::ComboBox& box) override;
 
     juce::Font getLabelFont(juce::Label& label) override;
+
+private:
+    // Holds the compiled-in knob image (loaded from BinaryData in the .cpp constructor)
+    juce::Image knobImage;
 };
-// ...existing code...
