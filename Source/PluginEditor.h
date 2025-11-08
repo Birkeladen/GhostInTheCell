@@ -31,7 +31,6 @@ private:
     juce::Label ghostIntensityLabel;
 
     // Drop shadow / glow effects owned by the editor so we can share them across components
-    std::unique_ptr<juce::DropShadowEffect> labelGlowEffect;
     std::unique_ptr<juce::DropShadowEffect> knobShadowEffect;
     juce::GlowEffect glowEffect;
 
