@@ -16,11 +16,37 @@ void SynthVoice::prepareToPlay(double newSampleRate, int samplesPerBlock, int nu
     filterAdsr.setSampleRate(newSampleRate);
     moogFilter.setSampleRate(static_cast<float>(newSampleRate));
     moogFilter.reset();
+
+    // Prepare EQ filters (will set coefficients when note starts)
+    auto& f1 = pitchEQChain.get<0>();
+    auto& f2 = pitchEQChain.get<1>();
+    auto& f3 = pitchEQChain.get<2>();
+    f1.reset(); f2.reset(); f3.reset();
 }
 
 bool SynthVoice::canPlaySound(juce::SynthesiserSound* sound)
 {
     return dynamic_cast<SynthSound*>(sound) != nullptr;
+}
+
+// New: Configure peak filters around fundamental and selectable chord tones
+void SynthVoice::updatePitchEQ(double baseFreq)
+{
+    // We boost fundamental and two upper partials / chord tones.
+    // For now: fundamental, major third, perfect fifth. Could be parameterized later.
+    double third = baseFreq * std::pow(2.0, 4.0/12.0); // +4 semitones (major third)
+    double fifth = baseFreq * std::pow(2.0, 7.0/12.0); // +7 semitones (perfect fifth)
+
+    float gainDB = 30.0f; // Strong emphasis to carve pitch from noise
+    float q = 8.0f;       // Tight peaks
+
+    auto coeff1 = juce::dsp::IIR::Coefficients<float>::makePeakFilter(sampleRate, baseFreq, q, juce::Decibels::decibelsToGain(gainDB));
+    auto coeff2 = juce::dsp::IIR::Coefficients<float>::makePeakFilter(sampleRate, third,   q, juce::Decibels::decibelsToGain(gainDB - 2.0f));
+    auto coeff3 = juce::dsp::IIR::Coefficients<float>::makePeakFilter(sampleRate, fifth,   q, juce::Decibels::decibelsToGain(gainDB - 4.0f));
+
+    pitchEQChain.get<0>().coefficients = coeff1;
+    pitchEQChain.get<1>().coefficients = coeff2;
+    pitchEQChain.get<2>().coefficients = coeff3;
 }
 
 void SynthVoice::startNote(int midiNoteNumber, float velocity, juce::SynthesiserSound*, int)
@@ -44,7 +70,10 @@ void SynthVoice::startNote(int midiNoteNumber, float velocity, juce::Synthesiser
     
     auto cyclesPerSample = frequency / sampleRate;
     angleDelta = cyclesPerSample * 2.0 * juce::MathConstants<double>::pi;
-    
+
+    // Update pitch EQ peaks for noise synthesis
+    updatePitchEQ(frequency);
+
     // Base ADSR values
     float baseAttack = apvts.getRawParameterValue("ATTACK")->load();
     float baseDecay = apvts.getRawParameterValue("DECAY")->load();
@@ -60,6 +89,7 @@ void SynthVoice::startNote(int midiNoteNumber, float velocity, juce::Synthesiser
         ampAdsrParams.release = baseRelease * 6.0f; // Infinite tail
         level *= 1.2f; // Actually louder with all the reverb
         frequency *= 0.5f; // Pitch down an octave for sadness
+        updatePitchEQ(frequency); // Reconfigure EQ for shifted pitch
     }
     else if (ghostIntensity < 0.75f) // HAPPY - Classic UFO ghost sine with INSANE modulation
     {
@@ -77,8 +107,9 @@ void SynthVoice::startNote(int midiNoteNumber, float velocity, juce::Synthesiser
         ampAdsrParams.release = baseRelease * 0.3f;
         level *= 2.5f; // SCREAM
         frequency *= 1.5f; // Pitch up for aggression
+        updatePitchEQ(frequency); // Reconfigure EQ for shifted pitch
     }
-    
+
     ampAdsr.setParameters(ampAdsrParams);
     ampAdsr.noteOn();
     
@@ -129,6 +160,12 @@ void SynthVoice::pitchWheelMoved(int newPitchWheelValue)
 
 void SynthVoice::controllerMoved(int controllerNumber, int newControllerValue)
 {
+}
+
+float SynthVoice::getNoiseSample()
+{
+    // White noise in [-1,1]
+    return (random.nextFloat() * 0.25f - 0.125f);
 }
 
 float SynthVoice::getOscillatorSample()
@@ -252,19 +289,55 @@ void SynthVoice::renderNextBlock(juce::AudioBuffer<float>& outputBuffer, int sta
         clearCurrentNote();
         return;
     }
-    
+
+    // Quick bypass: render a simple oscillator+noise path without heavy processing
+    if (bypassEffects)
+    {
+        while (--numSamples >= 0)
+        {
+            // Simple signal: noise-only (oscillator removed for bypass)
+            float noise = getNoiseSample() * 0.6f; // emphasize noise for the bypass path
+            float currentSample = noise * (float)level;
+
+
+            // Apply chord-pulling EQ so even the bypassed path keeps pitch emphasis
+            float eqSample = currentSample;
+            eqSample = pitchEQChain.get<0>().processSample(eqSample);
+            eqSample = pitchEQChain.get<1>().processSample(eqSample);
+            eqSample = pitchEQChain.get<2>().processSample(eqSample);
+            currentSample = eqSample * 1.05f; // slight boost after EQ
+
+            // Apply amp envelope gating
+            currentSample *= ampAdsr.getNextSample();
+
+            // Mono -> stereo copy
+            float leftSample = currentSample;
+            float rightSample = currentSample;
+
+            if (outputBuffer.getNumChannels() >= 1)
+                outputBuffer.addSample(0, startSample, leftSample);
+            if (outputBuffer.getNumChannels() >= 2)
+                outputBuffer.addSample(1, startSample, rightSample);
+
+
+            ++startSample;
+        }
+
+        return;
+    }
+
     // Get filter parameters
     float baseCutoff = apvts.getRawParameterValue("FILTER_CUTOFF")->load();
     float resonance = apvts.getRawParameterValue("FILTER_RESONANCE")->load();
     float envAmount = apvts.getRawParameterValue("FILTER_ENV_AMOUNT")->load();
-    
+
     // Get ghost intensity for emotion-based modulation
     float ghostIntensity = apvts.getRawParameterValue("GHOST_INTENSITY")->load();
-    
+
     // EXTREME emotion-based filter characteristics
     float cutoffMod = 1.0f;
     float resMod = 1.0f;
-    
+
     if (ghostIntensity < 0.25f) // SAD - underwater, drowning
     {
         cutoffMod = 0.15f; // VERY dark
@@ -280,33 +353,46 @@ void SynthVoice::renderNextBlock(juce::AudioBuffer<float>& outputBuffer, int sta
         cutoffMod = 3.0f; // Piercing
         resMod = 3.8f; // Self-oscillating territory
     }
-    
+
     // LFO speeds based on emotion
     double lfoSpeed = (ghostIntensity < 0.25f) ? 0.3 : (ghostIntensity < 0.75f) ? 5.0 : 13.0;
     double lfoIncrement = (lfoSpeed / sampleRate) * juce::MathConstants<double>::twoPi;
-    
+
     while (--numSamples >= 0)
     {
         // Get modulation
         float modulation = getGhostlyModulation(ghostIntensity);
-        
-        // Generate oscillator sample with modulation
-        float currentSample = getOscillatorSample() * level;
-        
-        // Add sub oscillator for thickness
-        float subOsc = std::sin(currentAngle * 0.5) * 0.4f * level;
+
+        // Start with white noise
+        float currentSample = getNoiseSample();
+
+        // Optionally mix in pitched oscillator for clarity (less in SAD, more in HAPPY/ANGRY)
+        float oscBlend = (ghostIntensity < 0.25f) ? 0.15f : (ghostIntensity < 0.75f ? 0.35f : 0.5f);
+        float oscSample = getOscillatorSample();
+        currentSample = currentSample * (1.0f - oscBlend) + oscSample * oscBlend;
+
+        // Apply pitch EQ to sculpt noise into tonal content
+        float eqSample = currentSample;
+        // ProcessorChain doesn't expose a single-sample processSample method directly,
+        // so process the sample through each filter in the chain explicitly.
+        eqSample = pitchEQChain.get<0>().processSample(eqSample);
+        eqSample = pitchEQChain.get<1>().processSample(eqSample);
+        currentSample = eqSample * 1.2f; // Slight boost after EQ
+
+        // Add sub oscillator for thickness (still pitched)
+        float subOsc = std::sin(currentAngle * 0.5) * 0.3f * level;
         currentSample += subOsc;
         
-        // HAPPY mode: Force sine wave for classic UFO sound
+        // HAPPY mode: Force sine layering for classic UFO sound
         if (ghostIntensity >= 0.25f && ghostIntensity < 0.75f)
         {
-            currentSample = std::sin(currentAngle) * level;
-            // Add harmonics for richness
-            currentSample += std::sin(currentAngle * 2.0) * 0.3f * level;
-            currentSample += std::sin(currentAngle * 3.0) * 0.15f * level;
+            float sineBase = std::sin(currentAngle) * level * 0.6f;
+            sineBase += std::sin(currentAngle * 2.0) * 0.2f * level;
+            sineBase += std::sin(currentAngle * 3.0) * 0.1f * level;
+            currentSample = currentSample * 0.5f + sineBase * 0.5f;
         }
         
-        // Apply pitch modulation from LFO
+        // Apply pitch modulation from LFO to oscillator phase only
         double pitchMod = 1.0 + (modulation * 0.05); // Vibrato
         double modAngleDelta = angleDelta * pitchMod;
         
@@ -319,21 +405,20 @@ void SynthVoice::renderNextBlock(juce::AudioBuffer<float>& outputBuffer, int sta
         moogFilter.setParameters(modulatedCutoff, resonance * resMod);
         currentSample = moogFilter.process(currentSample);
         
-        // Apply spectral effects (delay, reverb, bit crushing, etc.)
+        // Apply spectral effects (delay, shimmer, bit crushing etc.)
         currentSample = applySpectralEffects(currentSample, ghostIntensity);
         
-        // ANGRY mode: Hard clipping distortion
+        // ANGRY mode: Hard clipping distortion + extra noise
         if (ghostIntensity >= 0.75f)
         {
             currentSample = std::tanh(currentSample * 4.0f) * 1.5f;
-            // Add noise for aggression
             currentSample += (random.nextFloat() * 2.0f - 1.0f) * 0.15f;
         }
         
         // Apply amp envelope
         currentSample *= ampAdsr.getNextSample();
         
-        // Stereo widening for ghostly effect
+        // Stereo widening
         float leftSample = currentSample;
         float rightSample = currentSample;
         
@@ -344,13 +429,12 @@ void SynthVoice::renderNextBlock(juce::AudioBuffer<float>& outputBuffer, int sta
             rightSample *= (1.0f - stereoMod);
         }
         
-        // Write to output channels
         if (outputBuffer.getNumChannels() >= 1)
             outputBuffer.addSample(0, startSample, leftSample);
         if (outputBuffer.getNumChannels() >= 2)
             outputBuffer.addSample(1, startSample, rightSample);
         
-        // Advance oscillator phase with modulation
+        // Advance oscillator phase
         currentAngle += modAngleDelta;
         if (currentAngle >= 2.0 * juce::MathConstants<double>::pi)
             currentAngle -= 2.0 * juce::MathConstants<double>::pi;

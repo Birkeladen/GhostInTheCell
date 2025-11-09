@@ -18,6 +18,9 @@ public:
     
     void prepareToPlay(double sampleRate, int samplesPerBlock, int numChannels);
 
+    // Quick toggle to bypass heavy effects for debugging/temporary builds
+    void setBypassEffects(bool shouldBypass) { bypassEffects = shouldBypass; }
+
 private:
     juce::AudioProcessorValueTreeState& apvts;
     
@@ -37,7 +40,10 @@ private:
     
     // Moog ladder filter
     MoogLadderFilter moogFilter;
-    
+
+    // Bypass flag: when true, skip EQ/filter/spectral effects for a simple signal path
+    bool bypassEffects = false;
+
     // INSANE MODULATION
     double lfoPhase = 0.0;
     double lfoPhase2 = 0.0;
@@ -56,8 +62,15 @@ private:
     // Sample and hold for glitchy effects
     float sampleHoldValue = 0.0f;
     int sampleHoldCounter = 0;
-    
+
+    // New: Pitch EQ (peak filters to pull pitched content out of white noise)
+    juce::dsp::ProcessorChain<juce::dsp::IIR::Filter<float>, juce::dsp::IIR::Filter<float>, juce::dsp::IIR::Filter<float>> pitchEQChain;
+
     float getOscillatorSample();
     float getGhostlyModulation(float ghostIntensity);
     float applySpectralEffects(float sample, float ghostIntensity);
+
+    // New helpers
+    float getNoiseSample(); // White noise source
+    void updatePitchEQ(double baseFreq); // Configure peak filters at fundamental + harmonics
 };
