@@ -64,11 +64,14 @@ private:
     int sampleHoldCounter = 0;
 
     // New: Pitch EQ (peak filters to pull pitched content out of white noise)
-    juce::dsp::ProcessorChain<juce::dsp::IIR::Filter<float>, juce::dsp::IIR::Filter<float>, juce::dsp::IIR::Filter<float>> pitchEQChain;
-
-    float getOscillatorSample();
-    float getGhostlyModulation(float ghostIntensity);
-    float applySpectralEffects(float sample, float ghostIntensity);
+    // 3x narrow peak filters (fundamental + two partials) + low/high shelves to attenuate other frequencies
+    juce::dsp::ProcessorChain<
+        juce::dsp::IIR::Filter<float>,
+        juce::dsp::IIR::Filter<float>,
+        juce::dsp::IIR::Filter<float>,
+        juce::dsp::IIR::Filter<float>,
+        juce::dsp::IIR::Filter<float>
+    > pitchEQChain;
 
     // New helpers
     float getNoiseSample(); // White noise source

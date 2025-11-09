@@ -37,11 +37,14 @@ void SynthVoice::updatePitchEQ(double baseFreq)
     double third = baseFreq * std::pow(2.0, 4.0/12.0); // +4 semitones (major third)
     double fifth = baseFreq * std::pow(2.0, 7.0/12.0); // +7 semitones (perfect fifth)
 
-    float gainDB = 30.0f; // Strong emphasis to carve pitch from noise
-    float q = 8.0f;       // Tight peaks
+    float gainDB = 30.0f; // Strong emphasis to carve pitch from nois
+    float q = 50.0f;       // Tight peaks
 
-    auto coeff1 = juce::dsp::IIR::Coefficients<float>::makePeakFilter(sampleRate, baseFreq, q, juce::Decibels::decibelsToGain(gainDB));
-    auto coeff2 = juce::dsp::IIR::Coefficients<float>::makePeakFilter(sampleRate, third,   q, juce::Decibels::decibelsToGain(gainDB - 2.0f));
+    auto coeff1 = juce::dsp::IIR::Coefficients<float>::makeBandPass(sampleRate,
+                                                                         baseFreq,
+                                                                         50);
+
+    auto coeff2 = juce::dsp::IIR::Coefficients<float>::makePeakFilter(sampleRate, baseFreq,   q, juce::Decibels::decibelsToGain(gainDB));
     auto coeff3 = juce::dsp::IIR::Coefficients<float>::makePeakFilter(sampleRate, fifth,   q, juce::Decibels::decibelsToGain(gainDB - 4.0f));
 
     pitchEQChain.get<0>().coefficients = coeff1;
@@ -168,120 +171,6 @@ float SynthVoice::getNoiseSample()
     return (random.nextFloat() * 0.25f - 0.125f);
 }
 
-float SynthVoice::getOscillatorSample()
-{
-    int oscType = static_cast<int>(apvts.getRawParameterValue("OSC_TYPE")->load());
-    float sample = 0.0f;
-    
-    switch (oscType)
-    {
-        case 0: // Sine
-            sample = std::sin(currentAngle);
-            break;
-        case 1: // Saw
-            sample = (1.0f - (currentAngle / juce::MathConstants<float>::pi));
-            break;
-        case 2: // Square
-            sample = currentAngle < juce::MathConstants<float>::pi ? 1.0f : -1.0f;
-            break;
-        case 3: // Triangle
-        {
-            float phase = currentAngle / (2.0f * juce::MathConstants<float>::pi);
-            sample = 4.0f * std::abs(phase - 0.5f) - 1.0f;
-            break;
-        }
-        default:
-            sample = std::sin(currentAngle);
-            break;
-    }
-    
-    return sample;
-}
-
-float SynthVoice::getGhostlyModulation(float ghostIntensity)
-{
-    // Multiple LFOs at different rates for complex modulation
-    float lfo1 = std::sin(lfoPhase);
-    float lfo2 = std::sin(lfoPhase2 * 1.618f); // Golden ratio for non-repeating patterns
-    float chaos = std::sin(chaosPhase * 7.3f) * std::cos(chaosPhase * 3.7f);
-    
-    if (ghostIntensity < 0.25f) // SAD - slow, drifting
-    {
-        return lfo1 * 0.3f + lfo2 * 0.1f;
-    }
-    else if (ghostIntensity < 0.75f) // HAPPY - UFO warble
-    {
-        return lfo1 * 0.8f + lfo2 * 0.5f + chaos * 0.3f;
-    }
-    else // ANGRY - chaotic screaming
-    {
-        return lfo1 * 1.5f + lfo2 * 1.2f + chaos * 2.0f;
-    }
-}
-
-float SynthVoice::applySpectralEffects(float sample, float ghostIntensity)
-{
-    float output = sample;
-    
-    if (ghostIntensity < 0.25f) // SAD - Shimmer reverb, pitch shift down
-    {
-        // Write to shimmer buffer
-        shimmerBuffer[shimmerWritePos] = output;
-        
-        // Read with pitch shift (slower = lower pitch)
-        shimmerReadPos += 0.7f; // Pitch down
-        if (shimmerReadPos >= shimmerBuffer.size())
-            shimmerReadPos -= shimmerBuffer.size();
-        
-        int readIdx = static_cast<int>(shimmerReadPos);
-        float shimmer = shimmerBuffer[readIdx] * 0.6f;
-        
-        // Add octave down for depth
-        int octaveDownIdx = (readIdx + shimmerBuffer.size() / 2) % shimmerBuffer.size();
-        shimmer += shimmerBuffer[octaveDownIdx] * 0.3f;
-        
-        output = output * 0.4f + shimmer * 0.6f; // Wet/dry
-        
-        shimmerWritePos = (shimmerWritePos + 1) % shimmerBuffer.size();
-    }
-    else if (ghostIntensity < 0.75f) // HAPPY - Classic UFO vibrato + delay
-    {
-        // Vibrato (pitch modulation)
-        float vibrato = std::sin(lfoPhase * 6.0) * 0.02f;
-        
-        // Delay with feedback
-        int delayTime = 22050; // 0.5 seconds
-        int readPos = (delayWritePos - delayTime + delayBuffer.size()) % delayBuffer.size();
-        float delayed = delayBuffer[readPos];
-        
-        delayBuffer[delayWritePos] = output + delayed * 0.7f; // High feedback
-        output = output * 0.6f + delayed * 0.8f; // Wet
-        
-        delayWritePos = (delayWritePos + 1) % delayBuffer.size();
-    }
-    else // ANGRY - Bit crushing, sample & hold chaos
-    {
-        // Bit crushing
-        float bits = 4.0f; // Reduce to 4-bit
-        float crushed = std::floor(output * std::pow(2.0f, bits)) / std::pow(2.0f, bits);
-        
-        // Sample and hold for glitchy stutters
-        sampleHoldCounter++;
-        if (sampleHoldCounter > 100) // Hold every 100 samples
-        {
-            sampleHoldValue = crushed;
-            sampleHoldCounter = 0;
-        }
-        
-        // Ring modulation for metallic screaming
-        float ringMod = std::sin(chaosPhase * 47.0f) * crushed;
-        
-        output = crushed * 0.5f + sampleHoldValue * 0.3f + ringMod * 0.4f;
-    }
-    
-    return output;
-}
-
 void SynthVoice::renderNextBlock(juce::AudioBuffer<float>& outputBuffer, int startSample, int numSamples)
 {
     if (!ampAdsr.isActive())
@@ -290,168 +179,42 @@ void SynthVoice::renderNextBlock(juce::AudioBuffer<float>& outputBuffer, int sta
         return;
     }
 
-    // Quick bypass: render a simple oscillator+noise path without heavy processing
-    if (bypassEffects)
+    // Localize for performance
+    int writePos = startSample;
+    int samplesLeft = numSamples;
+
+    while (samplesLeft-- > 0)
     {
-        while (--numSamples >= 0)
-        {
-            // Simple signal: noise-only (oscillator removed for bypass)
-            float noise = getNoiseSample() * 0.6f; // emphasize noise for the bypass path
-            float currentSample = noise * (float)level;
+        // Fetch current controller/state values
+        float ghostIntensity = apvts.getRawParameterValue("GHOST_INTENSITY")->load();
 
+        // Simple signal: noise-only (oscillator removed for bypass)
+        // Reduce raw noise level a bit so the EQ doesn't have to fight as much broadband energy
+        float noise = getNoiseSample();
+        float currentSample = noise * (float)level;
 
-            // Apply chord-pulling EQ so even the bypassed path keeps pitch emphasis
-            float eqSample = currentSample;
-            eqSample = pitchEQChain.get<0>().processSample(eqSample);
-            eqSample = pitchEQChain.get<1>().processSample(eqSample);
-            eqSample = pitchEQChain.get<2>().processSample(eqSample);
-            currentSample = eqSample * 1.05f; // slight boost after EQ
-
-            // Apply amp envelope gating
-            currentSample *= ampAdsr.getNextSample();
-
-            // Mono -> stereo copy
-            float leftSample = currentSample;
-            float rightSample = currentSample;
-
-            if (outputBuffer.getNumChannels() >= 1)
-                outputBuffer.addSample(0, startSample, leftSample);
-            if (outputBuffer.getNumChannels() >= 2)
-                outputBuffer.addSample(1, startSample, rightSample);
-
-
-            ++startSample;
-        }
-
-        return;
-    }
-
-    // Get filter parameters
-    float baseCutoff = apvts.getRawParameterValue("FILTER_CUTOFF")->load();
-    float resonance = apvts.getRawParameterValue("FILTER_RESONANCE")->load();
-    float envAmount = apvts.getRawParameterValue("FILTER_ENV_AMOUNT")->load();
-
-    // Get ghost intensity for emotion-based modulation
-    float ghostIntensity = apvts.getRawParameterValue("GHOST_INTENSITY")->load();
-
-    // EXTREME emotion-based filter characteristics
-    float cutoffMod = 1.0f;
-    float resMod = 1.0f;
-
-    if (ghostIntensity < 0.25f) // SAD - underwater, drowning
-    {
-        cutoffMod = 0.15f; // VERY dark
-        resMod = 0.3f; // Minimal resonance
-    }
-    else if (ghostIntensity < 0.75f) // HAPPY - UFO ghost, wide open
-    {
-        cutoffMod = 2.5f; // Super bright
-        resMod = 1.8f; // Sweet spot resonance
-    }
-    else // ANGRY - screaming, tearing
-    {
-        cutoffMod = 3.0f; // Piercing
-        resMod = 3.8f; // Self-oscillating territory
-    }
-
-    // LFO speeds based on emotion
-    double lfoSpeed = (ghostIntensity < 0.25f) ? 0.3 : (ghostIntensity < 0.75f) ? 5.0 : 13.0;
-    double lfoIncrement = (lfoSpeed / sampleRate) * juce::MathConstants<double>::twoPi;
-
-    while (--numSamples >= 0)
-    {
-        // Get modulation
-        float modulation = getGhostlyModulation(ghostIntensity);
-
-        // Start with white noise
-        float currentSample = getNoiseSample();
-
-        // Optionally mix in pitched oscillator for clarity (less in SAD, more in HAPPY/ANGRY)
-        float oscBlend = (ghostIntensity < 0.25f) ? 0.15f : (ghostIntensity < 0.75f ? 0.35f : 0.5f);
-        float oscSample = getOscillatorSample();
-        currentSample = currentSample * (1.0f - oscBlend) + oscSample * oscBlend;
-
-        // Apply pitch EQ to sculpt noise into tonal content
+        // Apply chord-pulling EQ so even the bypassed path keeps pitch emphasis
         float eqSample = currentSample;
-        // ProcessorChain doesn't expose a single-sample processSample method directly,
-        // so process the sample through each filter in the chain explicitly.
+        // Process through whole EQ chain: peaks then shelves
         eqSample = pitchEQChain.get<0>().processSample(eqSample);
         eqSample = pitchEQChain.get<1>().processSample(eqSample);
-        currentSample = eqSample * 1.2f; // Slight boost after EQ
 
-        // Add sub oscillator for thickness (still pitched)
-        float subOsc = std::sin(currentAngle * 0.5) * 0.3f * level;
-        currentSample += subOsc;
-        
-        // HAPPY mode: Force sine layering for classic UFO sound
-        if (ghostIntensity >= 0.25f && ghostIntensity < 0.75f)
-        {
-            float sineBase = std::sin(currentAngle) * level * 0.6f;
-            sineBase += std::sin(currentAngle * 2.0) * 0.2f * level;
-            sineBase += std::sin(currentAngle * 3.0) * 0.1f * level;
-            currentSample = currentSample * 0.5f + sineBase * 0.5f;
-        }
-        
-        // Apply pitch modulation from LFO to oscillator phase only
-        double pitchMod = 1.0 + (modulation * 0.05); // Vibrato
-        double modAngleDelta = angleDelta * pitchMod;
-        
-        // Apply filter with INSANE envelope modulation
-        float filterEnv = filterAdsr.getNextSample();
-        float modulatedCutoff = (baseCutoff * cutoffMod) + (filterEnv * envAmount * 15000.0f);
-        modulatedCutoff += modulation * 2000.0f; // LFO modulates filter too
-        modulatedCutoff = juce::jlimit(20.0f, 20000.0f, modulatedCutoff);
-        
-        moogFilter.setParameters(modulatedCutoff, resonance * resMod);
-        currentSample = moogFilter.process(currentSample);
-        
-        // Apply spectral effects (delay, shimmer, bit crushing etc.)
-        currentSample = applySpectralEffects(currentSample, ghostIntensity);
-        
-        // ANGRY mode: Hard clipping distortion + extra noise
-        if (ghostIntensity >= 0.75f)
-        {
-            currentSample = std::tanh(currentSample * 4.0f) * 1.5f;
-            currentSample += (random.nextFloat() * 2.0f - 1.0f) * 0.15f;
-        }
-        
-        // Apply amp envelope
-        currentSample *= ampAdsr.getNextSample();
-        
-        // Stereo widening
+        //eqSample = pitchEQChain.get<2>().processSample(eqSample);
+        currentSample = eqSample * 1.5f; // slight boost after EQ
+
+        // Advance envelopes (this is the important fix) and gate amplitude
+        float envValue = ampAdsr.getNextSample();
+        currentSample *= envValue;
+
+        // Mono -> stereo copy
         float leftSample = currentSample;
         float rightSample = currentSample;
-        
-        if (outputBuffer.getNumChannels() >= 2)
-        {
-            float stereoMod = std::sin(lfoPhase2) * 0.3f;
-            leftSample *= (1.0f + stereoMod);
-            rightSample *= (1.0f - stereoMod);
-        }
-        
+
         if (outputBuffer.getNumChannels() >= 1)
-            outputBuffer.addSample(0, startSample, leftSample);
+            outputBuffer.addSample(0, writePos, leftSample);
         if (outputBuffer.getNumChannels() >= 2)
-            outputBuffer.addSample(1, startSample, rightSample);
-        
-        // Advance oscillator phase
-        currentAngle += modAngleDelta;
-        if (currentAngle >= 2.0 * juce::MathConstants<double>::pi)
-            currentAngle -= 2.0 * juce::MathConstants<double>::pi;
-        
-        // Advance LFO phases
-        lfoPhase += lfoIncrement;
-        if (lfoPhase >= juce::MathConstants<double>::twoPi)
-            lfoPhase -= juce::MathConstants<double>::twoPi;
-        
-        lfoPhase2 += lfoIncrement * 0.73; // Different rate
-        if (lfoPhase2 >= juce::MathConstants<double>::twoPi)
-            lfoPhase2 -= juce::MathConstants<double>::twoPi;
-        
-        chaosPhase += lfoIncrement * 2.3;
-        if (chaosPhase >= juce::MathConstants<double>::twoPi)
-            chaosPhase -= juce::MathConstants<double>::twoPi;
-        
-        ++startSample;
+            outputBuffer.addSample(1, writePos, rightSample);
+
+        ++writePos;
     }
 }

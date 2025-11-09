@@ -1,0 +1,83 @@
+float SynthVoice::getGhostlyModulation(float ghostIntensity)
+{
+    // Multiple LFOs at different rates for complex modulation
+    float lfo1 = std::sin(lfoPhase);
+    float lfo2 = std::sin(lfoPhase2 * 1.618f); // Golden ratio for non-repeating patterns
+    float chaos = std::sin(chaosPhase * 7.3f) * std::cos(chaosPhase * 3.7f);
+
+    if (ghostIntensity < 0.25f) // SAD - slow, drifting
+    {
+        return lfo1 * 0.3f + lfo2 * 0.1f;
+    }
+    else if (ghostIntensity < 0.75f) // HAPPY - UFO warble
+    {
+        return lfo1 * 0.8f + lfo2 * 0.5f + chaos * 0.3f;
+    }
+    else // ANGRY - chaotic screaming
+    {
+        return lfo1 * 1.5f + lfo2 * 1.2f + chaos * 2.0f;
+    }
+}
+
+float SynthVoice::applySpectralEffects(float sample, float ghostIntensity)
+{
+    float output = sample;
+
+    if (ghostIntensity < 0.25f) // SAD - Shimmer reverb, pitch shift down
+    {
+        // Write to shimmer buffer
+        shimmerBuffer[shimmerWritePos] = output;
+
+        // Read with pitch shift (slower = lower pitch)
+        shimmerReadPos += 0.7f; // Pitch down
+        if (shimmerReadPos >= shimmerBuffer.size())
+            shimmerReadPos -= shimmerBuffer.size();
+
+        int readIdx = static_cast<int>(shimmerReadPos);
+        float shimmer = shimmerBuffer[readIdx] * 0.6f;
+
+        // Add octave down for depth
+        int octaveDownIdx = (readIdx + shimmerBuffer.size() / 2) % shimmerBuffer.size();
+        shimmer += shimmerBuffer[octaveDownIdx] * 0.3f;
+
+        output = output * 0.4f + shimmer * 0.6f; // Wet/dry
+
+        shimmerWritePos = (shimmerWritePos + 1) % shimmerBuffer.size();
+    }
+    else if (ghostIntensity < 0.75f) // HAPPY - Classic UFO vibrato + delay
+    {
+        // Vibrato (pitch modulation)
+        float vibrato = std::sin(lfoPhase * 6.0) * 0.02f;
+
+        // Delay with feedback
+        int delayTime = 22050; // 0.5 seconds
+        int readPos = (delayWritePos - delayTime + delayBuffer.size()) % delayBuffer.size();
+        float delayed = delayBuffer[readPos];
+
+        delayBuffer[delayWritePos] = output + delayed * 0.7f; // High feedback
+        output = output * 0.6f + delayed * 0.8f; // Wet
+
+        delayWritePos = (delayWritePos + 1) % delayBuffer.size();
+    }
+    else // ANGRY - Bit crushing, sample & hold chaos
+    {
+        // Bit crushing
+        float bits = 4.0f; // Reduce to 4-bit
+        float crushed = std::floor(output * std::pow(2.0f, bits)) / std::pow(2.0f, bits);
+
+        // Sample and hold for glitchy stutters
+        sampleHoldCounter++;
+        if (sampleHoldCounter > 100) // Hold every 100 samples
+        {
+            sampleHoldValue = crushed;
+            sampleHoldCounter = 0;
+        }
+
+        // Ring modulation for metallic screaming
+        float ringMod = std::sin(chaosPhase * 47.0f) * crushed;
+
+        output = crushed * 0.5f + sampleHoldValue * 0.3f + ringMod * 0.4f;
+    }
+
+    return output;
+}
