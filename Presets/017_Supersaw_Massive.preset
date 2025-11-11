@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters>
+  <!-- SUPERSAW MASSIVE - Maximum thickness, Trance/EDM style -->
+  
+  <!-- Oscillator Foundation - MAXIMUM THICKNESS -->
+  <PARAM id="OSC_TYPE" value="1"/>           <!-- Sawtooth wave -->
+  <PARAM id="OSC_DETUNE" value="0.02"/>      <!-- Slight base detune for extra width -->
+  <PARAM id="OSC2_TYPE" value="1"/>          <!-- Second saw -->
+  <PARAM id="OSC_MIX" value="0.5"/>          <!-- 50/50 mix for maximum thickness -->
+  <PARAM id="UNISON_VOICES" value="7"/>      <!-- 7 voices -->
+  <PARAM id="UNISON_SPREAD" value="1.0"/>    <!-- Full spread -->
+  
+  <!-- Amplitude Envelope - Pad/Lead hybrid -->
+  <PARAM id="ATTACK" value="0.08"/>          <!-- Slightly slower attack for pad feel -->
+  <PARAM id="DECAY" value="0.6"/>            <!-- Longer decay -->
+  <PARAM id="SUSTAIN" value="0.85"/>         <!-- Very high sustain -->
+  <PARAM id="RELEASE" value="2.0"/>          <!-- Very long release (2s) -->
+  
+  <!-- Filter - Open and bright -->
+  <PARAM id="FILTER_CUTOFF" value="12000.0"/><!-- Very bright -->
+  <PARAM id="FILTER_RESONANCE" value="0.5"/> <!-- More resonance for presence -->
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.7"/><!-- Strong filter envelope -->
+  <PARAM id="FILTER_ATTACK" value="0.01"/>   
+  <PARAM id="FILTER_DECAY" value="0.8"/>     
+  <PARAM id="FILTER_SUSTAIN" value="0.6"/>   
+  <PARAM id="FILTER_RELEASE" value="1.2"/>   
+  
+  <!-- Synthesis Parameters -->
+  <PARAM id="FM_AMOUNT" value="0.0"/>
+  <PARAM id="FM_RATIO" value="1.0"/>
+  <PARAM id="RING_MOD_AMOUNT" value="0.0"/>
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.0"/>
+  <PARAM id="WAVETABLE_POS" value="0.0"/>
+  
+  <!-- Saturation - More aggressive -->
+  <PARAM id="DRIVE" value="0.35"/>           <!-- More drive for power -->
+  <PARAM id="BITCRUSH" value="16.0"/>        
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="1.0"/>
+  <PARAM id="SATURATION_TYPE" value="3"/>    <!-- Tube saturation for warmth -->
+  
+  <!-- Modulation - More movement -->
+  <PARAM id="LFO_RATE" value="6.2"/>         
+  <PARAM id="LFO_DEPTH" value="0.25"/>       <!-- More vibrato -->
+  <PARAM id="LFO_TARGET" value="0"/>         
+  <PARAM id="RANDOM_PITCH" value="0.0"/>
+  <PARAM id="ANALOG_DRIFT" value="0.12"/>    <!-- More drift for analog feel -->
+  <PARAM id="CHAOS_AMOUNT" value="0.0"/>
+  
+  <!-- Effects - MAXIMUM SPACE AND WIDTH -->
+  <PARAM id="REVERB_MIX" value="0.4"/>       <!-- Huge reverb -->
+  <PARAM id="REVERB_SIZE" value="0.85"/>     <!-- Cathedral size -->
+  <PARAM id="REVERB_DECAY" value="0.75"/>    <!-- Very long decay -->
+  <PARAM id="DELAY_MIX" value="0.25"/>       <!-- More delay -->
+  <PARAM id="DELAY_TIME" value="0.375"/>     
+  <PARAM id="DELAY_FEEDBACK" value="0.45"/>  <!-- More feedback -->
+  <PARAM id="DELAY_PINGPONG" value="1"/>     
+  <PARAM id="CHORUS_DEPTH" value="0.75"/>    <!-- Maximum chorus -->
+  <PARAM id="CHORUS_RATE" value="3.5"/>      
+  
+  <!-- Ghost Effects - Off -->
+  <PARAM id="SHIMMER" value="0.0"/>
+  <PARAM id="SPECTRAL_BLUR" value="0.0"/>
+  <PARAM id="GRANULAR_AMOUNT" value="0.0"/>
+  <PARAM id="FORMANT_SHIFT" value="0.0"/>
+  <PARAM id="REVERSE_MIX" value="0.0"/>
+  
+  <!-- Mode -->
+  <PARAM id="SYNTH_MODE" value="1"/>         
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+  
+  <!-- Hammond B3 - Off -->
+  <PARAM id="DRAWBAR_16" value="0.0"/>
+  <PARAM id="DRAWBAR_8" value="0.0"/>
+  <PARAM id="DRAWBAR_5_1_3" value="0.0"/>
+  <PARAM id="DRAWBAR_4" value="0.0"/>
+  <PARAM id="DRAWBAR_2_2_3" value="0.0"/>
+  <PARAM id="DRAWBAR_2" value="0.0"/>
+  <PARAM id="DRAWBAR_1_3_5" value="0.0"/>
+  <PARAM id="DRAWBAR_1_1_3" value="0.0"/>
+  <PARAM id="DRAWBAR_1" value="0.0"/>
+  <PARAM id="KEY_CLICK" value="0.0"/>
+  <PARAM id="LEAKAGE" value="0.0"/>
+  <PARAM id="VIBRATO_MODE" value="0"/>
+  <PARAM id="ROTARY_FAST" value="0"/>
+  <PARAM id="ROTARY_MIX" value="0.0"/>
+  
+  <!-- Master Volume -->
+  <PARAM id="VOLUME" value="0.6"/>
+</Parameters>

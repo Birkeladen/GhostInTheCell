@@ -1,0 +1,105 @@
+👻 ECTOPLASM WHOOSH / GHOST MOAN SFX
+═══════════════════════════════════════════
+
+PRESET: 016_Ectoplasm_Whoosh
+
+SOUND CHARACTER:
+- Ghostbusters / Scooby-Doo style ectoplasm whoosh
+- 90s game ghost moan sound effect
+- Pitch-sliding supernatural motion
+- Oozy paranormal floating texture
+- Cinematic playful spooky nostalgia
+
+CORE SOUND SOURCE:
+├─ 55% Sine (formant vowel "ooo" base)
+├─ 25% Noise (ectoplasm particles)
+└─ 30% Saw +7 semitones (harmonic "aaa" formant)
+
+DRAMATIC PITCH SLIDE:
+├─ Glide time: 550ms (gooey spectral bending)
+├─ Exponential curve (dramatic swoosh)
+├─ ±20% randomness per trigger
+└─ Pitch envelope: +12 semitones sweep up then fall
+
+VOWEL MORPHING (ooo → aaa → uhh → ooo):
+├─ 0.5Hz LFO (2 second morph cycle)
+├─ 60% filter sweep (vowel movement)
+└─ Controlled by slow sine wave
+
+FILTER SWEEP (RESONANT BANDPASS):
+├─ Center: 850Hz (vowel formant range)
+├─ Q: 4.5 (high resonance for vocal character)
+├─ Envelope: 70% sweep depth
+├─ Attack: 600ms sweep up
+├─ Decay: 2s sweep down
+└─ Random wobble: ±8% (alive feeling)
+
+MOTION & WOBBLE:
+├─ Fast wobble: 3.5Hz random ±8% filter, ±5 cents pitch
+├─ Slow shimmer: 0.25Hz sine 15% amplitude
+└─ Unpredictable organic movement
+
+EFFECTS STACK:
+├─ Phaser: 0.28Hz, 55% mix, 6 stages (deep swoosh)
+├─ Ping-pong delay: 265ms, 18% feedback (bubbly)
+├─ Reverb: 35% mix, 3s tail (paranormal space)
+└─ 50ms pre-delay (spatial depth)
+
+90s DIGITAL TEXTURE:
+├─ 13-bit depth (subtle crunch)
+├─ 28kHz sample rate (slight aliasing)
+└─ 8% saturation (vintage digital grit)
+
+ENVELOPE SHAPE:
+├─ Attack: 500ms (reverse swell into whoosh)
+├─ Decay: 2.2s (main whoosh body)
+├─ Sustain: 30% (tail presence)
+└─ Release: 1.8s (ectoplasm fades away)
+
+PLAYING TECHNIQUES:
+
+🎹 UPWARD WHOOSH:
+- Play low note (C2) then high note (C4)
+- 550ms glide creates rising ghost moan
+- Perfect for ghost appearing/materializing
+
+🎹 DOWNWARD WHOOSH:
+- Play high note (C4) then low note (C2)
+- Creates descending ectoplasm sweep
+- Perfect for ghost disappearing/dematerializing
+
+🎹 SUSTAINED MOAN:
+- Hold single note for 3-4 seconds
+- Hear vowel morph: ooo → aaa → uhh → ooo
+- Filter sweeps and wobbles create alive feeling
+
+🎹 VELOCITY CONTROL:
+- Soft velocity: Subtle ghost whisper
+- Hard velocity: Intense ectoplasm blast
+- 70% velocity sensitivity for dynamic range
+
+PERFECT FOR:
+- Ghost appearance/disappearance SFX
+- Paranormal investigation scenes
+- Haunted house ambience layers
+- 90s cartoon ghost characters
+- Video game supernatural effects
+- Scooby-Doo style reveals
+- Ghostbusters proton stream impacts
+
+TECHNICAL NOTES:
+- Monophonic mode essential for dramatic slides
+- Bandpass filter creates vowel formant character
+- Phaser adds swooshing motion texture
+- Ping-pong delay creates spatial movement
+- Pitch envelope creates reverse swell effect
+- Random wobble prevents static/boring sound
+- 2-voice unison adds slight thickness
+- 13-bit reduction adds 90s digital nostalgia
+
+PRO TIPS:
+• Trigger multiple times rapidly for ghost swarm
+• Use MIDI pitch bend for manual ectoplasm control
+• Layer with reverb for bigger paranormal space
+• Automate filter cutoff for custom vowel shapes
+• Try playing tritones (C-F#) for extra spooky

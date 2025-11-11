@@ -1,0 +1,63 @@
+🎃 90s GHOST TOY PRESET - "OO-EE-OO" HAUNTED SOUND
+═══════════════════════════════════════════════════
+
+PRESET: 014_Ghost_Toy_90s
+
+SOUND CHARACTER:
+- Classic Sonic Control / Vintage Shaking Ghost toy
+- Wobbly haunted moan with heavy pitch instability
+- Lo-fi cheap toy speaker feel
+- Monophonic with spooky sliding portamento
+- Narrow bandwidth vowel-like tone
+
+OSCILLATOR RECIPE:
+├─ 85% Triangle wave (main ghost moan)
+├─ 12% Square wave (nasal plastic character)
+└─ 5% Sine +1 octave (subtle harmonic)
+
+PITCH MOVEMENT:
+├─ Fast vibrato: 8Hz sine, 28 cents depth (wobbly ghost)
+└─ Slow drift: 0.15Hz random, 3.5 cents (toy instability)
+
+PORTAMENTO (SPOOKY GLIDE):
+├─ Mode: Legato only (notes must overlap)
+├─ Time: 170ms exponential curve
+└─ Randomness: ±15ms per glide (human toy feel)
+
+VOWEL/FORMANT TONE:
+├─ Bandpass filter at 950Hz
+├─ Q=3.2 resonance (vowel character)
+└─ Slow 0.2Hz modulation (breathing ghost)
+
+LO-FI TOY SPEAKER:
+├─ High cut: 4.2kHz (tiny speaker)
+├─ Low cut: 320Hz (no bass)
+├─ Bit depth: 11-bit (digital crunch)
+├─ Sample rate: 20kHz (slight aliasing)
+└─ Saturation: 10% (cheap amp distortion)
+
+ENVELOPE:
+├─ Attack: 20ms (quick but not instant)
+├─ Decay: 200ms
+├─ Sustain: 60%
+└─ Release: 400ms (ghost fades away)
+
+REVERB:
+├─ Mix: 15% (subtle haunted space)
+├─ Size: Small room, short tail
+├─ Width: Mostly mono (toy speaker)
+└─ Damping: High (no shimmer)
+
+PLAYING TIPS:
+• Play legato (overlap notes) for spooky glides
+• Try slow melodic phrases for maximum ghost effect
+• Middle C to C5 range sounds most toy-like
+• Hold notes to hear the pitch wobble
+• The "OO-EE-OO" comes from playing C-E-C slowly
+
+TECHNICAL NOTES:
+- Monophonic voice mode essential
+- Exponential glide curve mimics toy motor behavior
+- Bandpass filter creates vowel-like formant
+- Bit reduction adds digital toy character
+- Fast vibrato is the signature ghost wobble

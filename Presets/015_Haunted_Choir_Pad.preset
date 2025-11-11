@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Parameters>
+  <!-- Haunted Choir Pad - Lush 90s ghostly atmosphere -->
+  <PARAM id="ATTACK" value="2.0"/>
+  <PARAM id="DECAY" value="1.5"/>
+  <PARAM id="SUSTAIN" value="0.85"/>
+  <PARAM id="RELEASE" value="5.0"/>
+  <PARAM id="FILTER_CUTOFF" value="3200.0"/>
+  <PARAM id="FILTER_RESONANCE" value="0.3"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.4"/>
+  <PARAM id="FILTER_ATTACK" value="2.0"/>
+  <PARAM id="FILTER_DECAY" value="1.8"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.65"/>
+  <PARAM id="FILTER_RELEASE" value="3.0"/>
+  <PARAM id="OSC_TYPE" value="0.0"/>
+  <PARAM id="OSC_DETUNE" value="0.12"/>
+  <PARAM id="OSC2_TYPE" value="1.0"/>
+  <PARAM id="OSC_MIX" value="0.45"/>
+  <PARAM id="UNISON_VOICES" value="7.0"/>
+  <PARAM id="UNISON_SPREAD" value="0.8"/>
+  <PARAM id="FM_AMOUNT" value="0.0"/>
+  <PARAM id="FM_RATIO" value="1.0"/>
+  <PARAM id="RING_MOD_AMOUNT" value="0.0"/>
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.0"/>
+  <PARAM id="WAVETABLE_POS" value="0.0"/>
+  <PARAM id="DRIVE" value="0.0"/>
+  <PARAM id="BITCRUSH" value="16.0"/>
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="1.0"/>
+  <PARAM id="SATURATION_TYPE" value="0.0"/>
+  <PARAM id="LFO_RATE" value="5.5"/>
+  <PARAM id="LFO_DEPTH" value="0.18"/>
+  <PARAM id="LFO_TARGET" value="0.0"/>
+  <PARAM id="RANDOM_PITCH" value="0.04"/>
+  <PARAM id="ANALOG_DRIFT" value="0.08"/>
+  <PARAM id="CHAOS_AMOUNT" value="0.0"/>
+  <PARAM id="REVERB_MIX" value="0.6"/>
+  <PARAM id="REVERB_SIZE" value="0.95"/>
+  <PARAM id="REVERB_DECAY" value="0.9"/>
+  <PARAM id="DELAY_MIX" value="0.0"/>
+  <PARAM id="DELAY_TIME" value="0.5"/>
+  <PARAM id="DELAY_FEEDBACK" value="0.5"/>
+  <PARAM id="DELAY_PINGPONG" value="0.0"/>
+  <PARAM id="CHORUS_DEPTH" value="0.4"/>
+  <PARAM id="CHORUS_RATE" value="0.6"/>
+  <PARAM id="SHIMMER" value="0.15"/>
+  <PARAM id="SPECTRAL_BLUR" value="0.0"/>
+  <PARAM id="GRANULAR_AMOUNT" value="0.0"/>
+  <PARAM id="FORMANT_SHIFT" value="0.0"/>
+  <PARAM id="REVERSE_MIX" value="0.0"/>
+  <PARAM id="SYNTH_MODE" value="1.0"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+  <PARAM id="DRAWBAR_16" value="0.0"/>
+  <PARAM id="DRAWBAR_8" value="0.0"/>
+  <PARAM id="DRAWBAR_5_1_3" value="0.0"/>
+  <PARAM id="DRAWBAR_4" value="0.0"/>
+  <PARAM id="DRAWBAR_2_2_3" value="0.0"/>
+  <PARAM id="DRAWBAR_2" value="0.0"/>
+  <PARAM id="DRAWBAR_1_3_5" value="0.0"/>
+  <PARAM id="DRAWBAR_1_1_3" value="0.0"/>
+  <PARAM id="DRAWBAR_1" value="0.0"/>
+  <PARAM id="KEY_CLICK" value="0.0"/>
+  <PARAM id="LEAKAGE" value="0.0"/>
+  <PARAM id="VOLUME" value="0.65"/>
+
+  <!-- ======================================= -->
+  <!-- 🎭 MOOD OVERRIDE CONTROLS (editable)   -->
+  <!-- These values override the base preset  -->
+  <!-- when the mood knob is switched         -->
+  <!-- ======================================= -->
+
+  <MOOD name="SAD">
+    <!-- Dark, mournful, cathedral atmosphere -->
+    <PARAM id="FILTER_CUTOFF" value="1800.0"/>
+    <PARAM id="FILTER_RESONANCE" value="0.5"/>
+    <PARAM id="LFO_RATE" value="3.0"/>
+    <PARAM id="LFO_DEPTH" value="0.25"/>
+    <PARAM id="ATTACK" value="3.0"/>
+    <PARAM id="RELEASE" value="8.0"/>
+    <PARAM id="REVERB_MIX" value="0.75"/>
+    <PARAM id="REVERB_SIZE" value="1.0"/>
+    <PARAM id="SHIMMER" value="0.05"/>
+    <PARAM id="ANALOG_DRIFT" value="0.15"/>
+    <PARAM id="GHOST_INTENSITY" value="0.0"/>
+  </MOOD>
+
+  <MOOD name="HAPPY">
+    <!-- Bright, uplifting, angelic choir -->
+    <PARAM id="FILTER_CUTOFF" value="5500.0"/>
+    <PARAM id="FILTER_RESONANCE" value="0.15"/>
+    <PARAM id="LFO_RATE" value="8.0"/>
+    <PARAM id="LFO_DEPTH" value="0.12"/>
+    <PARAM id="ATTACK" value="1.2"/>
+    <PARAM id="RELEASE" value="3.0"/>
+    <PARAM id="REVERB_MIX" value="0.45"/>
+    <PARAM id="SHIMMER" value="0.25"/>
+    <PARAM id="CHORUS_DEPTH" value="0.6"/>
+    <PARAM id="CHORUS_RATE" value="1.2"/>
+    <PARAM id="GHOST_INTENSITY" value="0.5"/>
+  </MOOD>
+
+  <MOOD name="ANGRY">
+    <!-- Aggressive, dissonant, demonic choir -->
+    <PARAM id="FILTER_CUTOFF" value="2500.0"/>
+    <PARAM id="FILTER_RESONANCE" value="1.2"/>
+    <PARAM id="LFO_RATE" value="12.0"/>
+    <PARAM id="LFO_DEPTH" value="0.35"/>
+    <PARAM id="OSC_DETUNE" value="0.25"/>
+    <PARAM id="UNISON_SPREAD" value="1.0"/>
+    <PARAM id="DRIVE" value="0.3"/>
+    <PARAM id="CHAOS_AMOUNT" value="0.3"/>
+    <PARAM id="RANDOM_PITCH" value="0.12"/>
+    <PARAM id="REVERB_DECAY" value="0.6"/>
+    <PARAM id="GHOST_INTENSITY" value="1.0"/>
+  </MOOD>
+
+</Parameters>

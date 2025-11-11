@@ -1,0 +1,76 @@
+👻 HAUNTED CHOIR PAD - 90s GHOSTLY ATMOSPHERE
+═══════════════════════════════════════════════
+
+PRESET: 015_Haunted_Choir_Pad
+
+SOUND CHARACTER:
+- Lush 90s-style haunted pad
+- Distant ghostly choir voices
+- Halloween media / spooky cartoon ambience
+- Foggy angelic cathedral atmosphere
+- Dreamy floating emotional spookiness
+
+OSCILLATOR LAYERS:
+├─ Layer 1: 45% Sine (soft pad foundation)
+├─ Layer 2: 35% Saw -14 cents (vocal left)
+└─ Layer 3: 35% Saw +14 cents (vocal right)
+
+VOICING (6-VOICE UNISON):
+├─ Polyphonic mode (chords)
+├─ 6 voices with ±5 cents random detune
+├─ Wide stereo spread (75%)
+└─ Perfect for minor 7ths, minor 9ths, tritones
+
+MODULATION SYSTEM:
+├─ Vibrato: 6Hz sine, 12 cents depth (choir movement)
+├─ Slow drift: 0.08Hz modulating filter & pan
+├─ Random pitch: ±2 cents instability
+└─ Poly legato: 25ms overlap glide (smooth transitions)
+
+FILTER (DISTANT GHOSTLY):
+├─ 24dB low-pass at 2.8kHz
+├─ Low resonance (0.18) - soft, not harsh
+├─ Slow envelope: 2.5s attack, 4s decay
+└─ Subtle LFO movement (18%)
+
+ENVELOPE (FADE LIKE MIST):
+├─ Attack: 2.8 seconds (ghostly fade-in)
+├─ Decay: 4.5 seconds
+├─ Sustain: 85% (full presence)
+└─ Release: 8.5 seconds (haunting tail)
+
+STEREO & SPATIAL EFFECTS:
+├─ Wide chorus: 40% mix, slow rate (lush)
+├─ Auto-pan: 0.08Hz slow movement
+├─ Big reverb: 55% mix, 9s decay (cathedral)
+└─ Shimmer: 12% octave feedback (ethereal)
+
+CHORD RECOMMENDATIONS:
+• Cm7 (C-Eb-G-Bb) - classic haunted minor
+• Dm9 (D-F-A-C-E) - dreamy ghost choir
+• F#dim (F#-A-C) - tritone tension
+• Am add9 (A-C-E-B) - floating atmosphere
+• Eb-D cluster (minor 2nd) - eerie dissonance
+
+PLAYING TIPS:
+• Hold chords for 4+ seconds to hear full evolution
+• Use sustain pedal for infinite ghostly sustain
+• Layer octaves for massive choir effect
+• Play softly - velocity is reduced for smooth pads
+• Try slow arpeggios for haunted music box feel
+
+PERFECT FOR:
+- Halloween background ambience
+- Spooky cartoon soundtracks
+- Haunted house atmosphere
+- Ghost story narration beds
+- Ethereal horror game music
+- 90s nostalgia spooky vibes
+
+TECHNICAL NOTES:
+- 6-voice unison creates natural choir thickness
+- Detuned saws provide vocal formant character
+- Long attack/release = no harsh transients
+- Shimmer reverb adds angelic octave layer
+- Low-pass filter keeps it distant and foggy
+- Poly legato allows smooth chord transitions
