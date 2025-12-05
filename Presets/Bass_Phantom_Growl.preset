@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Phantom Growl Bass
+  
+  MASSIVE physical modeled bass using the Pluck engine.
+  Deep, growling, with body resonance that shakes the room.
+  
+  - Sawtooth excitation for rich harmonics
+  - 4 strings for thickness and movement
+  - Heavy body resonance tuned LOW for sub weight
+  - Dark brightness with long decay
+  - Pluck near bridge for attack definition
+  - Filter adds warmth and control
+-->
+<PRESET name="Phantom Growl Bass" engine="Pluck">
+  
+  <!-- Engine Mode: 2 = Pluck/Piano -->
+  <PARAM id="ENGINE_MODE" value="2"/>
+  
+  <!-- SAWTOOTH EXCITATION - Rich harmonics for growl -->
+  <PARAM id="PLUCK_EXCITE_MODE" value="2"/>
+  
+  <!-- STRING CONFIGURATION -->
+  <PARAM id="PLUCK_STRINGS" value="4"/>       <!-- 4 strings for thickness -->
+  <PARAM id="PLUCK_POSITION" value="0.15"/>   <!-- Near bridge - punchy attack -->
+  <PARAM id="PLUCK_PICKUP" value="0.6"/>      <!-- Pickup toward middle - warm -->
+  
+  <!-- MASSIVE BODY RESONANCE - The secret sauce -->
+  <PARAM id="PLUCK_BODY" value="0.85"/>       <!-- Heavy body resonance -->
+  <PARAM id="PLUCK_BODY_FREQ" value="85"/>    <!-- LOW - sub bass territory -->
+  
+  <!-- TONE SHAPING - Dark and long -->
+  <PARAM id="PIANO_BRIGHTNESS" value="0.42"/> <!-- Dark but not muddy -->
+  <PARAM id="PIANO_STIFFNESS" value="0.008"/> <!-- Some inharmonicity for growl -->
+  <PARAM id="PIANO_DAMPING" value="0.9992"/>  <!-- Long sustain -->
+  <PARAM id="PIANO_HAMMER_HARDNESS" value="0.7"/> <!-- Punchy attack -->
+  <PARAM id="PIANO_HAMMER_NOISE" value="0.35"/>   <!-- Attack click -->
+  <PARAM id="PIANO_DETUNE" value="0.25"/>         <!-- Detuned strings for width -->
+  <PARAM id="PIANO_SYMPATHETIC" value="0.6"/>     <!-- Sympathetic resonance -->
+  <PARAM id="PIANO_SOUNDBOARD" value="0.8"/>      <!-- Full soundboard -->
+  <PARAM id="PIANO_DAMPER_NOISE" value="0.2"/>
+  <PARAM id="PIANO_STEREO_WIDTH" value="0.3"/>    <!-- Tight stereo for bass -->
+  
+  <!-- ENVELOPE - Punchy with sustain -->
+  <PARAM id="ATTACK" value="0.001"/>          <!-- Instant attack -->
+  <PARAM id="DECAY" value="0.8"/>
+  <PARAM id="SUSTAIN" value="0.85"/>
+  <PARAM id="RELEASE" value="0.4"/>
+  
+  <!-- FILTER - Warm lowpass -->
+  <PARAM id="FILTER_CUTOFF" value="1800"/>    <!-- Controlled highs -->
+  <PARAM id="FILTER_RESONANCE" value="0.8"/>  <!-- Slight resonance -->
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.3"/> <!-- Filter opens on attack -->
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- FILTER ENVELOPE -->
+  <PARAM id="FILTER_ATTACK" value="0.001"/>
+  <PARAM id="FILTER_DECAY" value="0.3"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.4"/>
+  <PARAM id="FILTER_RELEASE" value="0.25"/>
+  
+  <!-- LFO - Subtle filter wobble -->
+  <PARAM id="LFO_RATE" value="2.5"/>
+  <PARAM id="LFO_DEPTH" value="0.08"/>
+  <PARAM id="LFO_TARGET" value="1"/>          <!-- Filter -->
+  <PARAM id="LFO_ENABLED" value="1"/>
+  
+  <!-- NO CHORUS - Keep bass tight -->
+  <PARAM id="CHORUS_DEPTH" value="0.0"/>
+  <PARAM id="CHORUS_RATE" value="1.0"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  
+  <!-- SUBTLE DELAY - Depth without mud -->
+  <PARAM id="DELAY_MIX" value="0.08"/>
+  <PARAM id="DELAY_TIME" value="0.25"/>
+  <PARAM id="DELAY_FEEDBACK" value="0.2"/>
+  <PARAM id="DELAY_PINGPONG" value="0"/>      <!-- Mono delay for bass -->
+  <PARAM id="DELAY_ENABLED" value="1"/>
+  
+  <!-- SMALL ROOM REVERB - Presence not wash -->
+  <PARAM id="REVERB_MIX" value="0.12"/>
+  <PARAM id="REVERB_SIZE" value="0.25"/>
+  <PARAM id="REVERB_DECAY" value="0.3"/>
+  <PARAM id="REVERB_PREDELAY" value="5.0"/>
+  <PARAM id="REVERB_DAMPING" value="0.7"/>    <!-- Dark reverb -->
+  <PARAM id="REVERB_WIDTH" value="0.5"/>
+  <PARAM id="REVERB_ENABLED" value="1"/>
+  
+  <!-- MASTER -->
+  <PARAM id="VOLUME" value="0.7"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+  
+</PRESET>

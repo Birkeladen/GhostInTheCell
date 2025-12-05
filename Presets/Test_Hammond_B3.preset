@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Test Hammond B3 - COMPREHENSIVE
+  Tests ALL Hammond B3 engine parameters.
+  Classic jazz/blues registration with full feature showcase.
+-->
+<PRESET name="Test Hammond B3" engine="HammondB3">
+  
+  <!-- ===== ENGINE SELECTION ===== -->
+  <PARAM id="ENGINE_MODE" value="1"/>
+  
+  <!-- ===== 9 DRAWBARS (Hammond Core) ===== -->
+  <!-- Classic 838000000 jazz combo registration -->
+  <PARAM id="DRAWBAR_16" value="1.0"/>       <!-- 16' Sub-bass -->
+  <PARAM id="DRAWBAR_5_1_3" value="0.4"/>    <!-- 5-1/3' Quint -->
+  <PARAM id="DRAWBAR_8" value="1.0"/>        <!-- 8' Fundamental -->
+  <PARAM id="DRAWBAR_4" value="0.0"/>        <!-- 4' Octave -->
+  <PARAM id="DRAWBAR_2_2_3" value="0.0"/>    <!-- 2-2/3' Nazard -->
+  <PARAM id="DRAWBAR_2" value="0.0"/>        <!-- 2' Super Octave -->
+  <PARAM id="DRAWBAR_1_3_5" value="0.0"/>    <!-- 1-3/5' Tierce -->
+  <PARAM id="DRAWBAR_1_1_3" value="0.0"/>    <!-- 1-1/3' Larigot -->
+  <PARAM id="DRAWBAR_1" value="0.0"/>        <!-- 1' Piccolo -->
+  
+  <!-- ===== HAMMOND CHARACTER ===== -->
+  <PARAM id="KEY_CLICK" value="0.20"/>       <!-- Tonewheel key click (0-1) -->
+  <PARAM id="LEAKAGE" value="0.08"/>         <!-- Tonewheel crosstalk/leakage (0-1) -->
+  
+  <!-- ===== VIBRATO/CHORUS SCANNER ===== -->
+  <!-- 0=Off, 1=V1, 2=V2, 3=V3, 4=C1, 5=C2, 6=C3 -->
+  <PARAM id="VIBRATO_MODE" value="5"/>       <!-- C2 - medium chorus -->
+  
+  <!-- ===== PERCUSSION ===== -->
+  <PARAM id="PERCUSSION_ON" value="1"/>      <!-- Enable percussion (0/1) -->
+  <PARAM id="PERCUSSION_HARMONIC" value="1"/> <!-- 0=2nd harmonic, 1=3rd harmonic -->
+  <PARAM id="PERCUSSION_VOLUME" value="0"/>   <!-- 0=Soft, 1=Normal -->
+  <PARAM id="PERCUSSION_DECAY" value="0"/>    <!-- 0=Fast (~200ms), 1=Slow (~500ms) -->
+  
+  <!-- ===== LESLIE ROTARY SPEAKER ===== -->
+  <PARAM id="ROTARY_FAST" value="0"/>        <!-- 0=Slow (chorale), 1=Fast (tremolo) -->
+  <PARAM id="ROTARY_MIX" value="0.85"/>      <!-- Leslie wet/dry mix (0-1) -->
+  
+  <!-- ===== PREAMP DRIVE ===== -->
+  <PARAM id="DRIVE" value="0.15"/>           <!-- Tube preamp saturation (0-1) -->
+  
+  <!-- ===== AMP ENVELOPE (Organ style) ===== -->
+  <PARAM id="ATTACK" value="0.001"/>
+  <PARAM id="DECAY" value="0.001"/>
+  <PARAM id="SUSTAIN" value="1.0"/>
+  <PARAM id="RELEASE" value="0.08"/>
+  
+  <!-- ===== FILTER (Global) ===== -->
+  <PARAM id="FILTER_CUTOFF" value="18000.0"/>
+  <PARAM id="FILTER_RESONANCE" value="0.0"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.0"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- ===== FILTER ENVELOPE ===== -->
+  <PARAM id="FILTER_ATTACK" value="0.001"/>
+  <PARAM id="FILTER_DECAY" value="0.1"/>
+  <PARAM id="FILTER_SUSTAIN" value="1.0"/>
+  <PARAM id="FILTER_RELEASE" value="0.1"/>
+  
+  <!-- ===== LFO (Global Tremolo) ===== -->
+  <PARAM id="LFO_RATE" value="5.0"/>
+  <PARAM id="LFO_DEPTH" value="0.0"/>        <!-- Off - Leslie provides modulation -->
+  <PARAM id="LFO_TARGET" value="2"/>         <!-- 0=Pitch, 1=Filter, 2=Volume -->
+  <PARAM id="LFO_ENABLED" value="1"/>
+  
+  <!-- ===== DELAY ===== -->
+  <PARAM id="DELAY_MIX" value="0.0"/>
+  <PARAM id="DELAY_TIME" value="0.375"/>
+  <PARAM id="DELAY_FEEDBACK" value="0.3"/>
+  <PARAM id="DELAY_PINGPONG" value="0"/>
+  <PARAM id="DELAY_ENABLED" value="1"/>
+  
+  <!-- ===== CHORUS (Global - separate from Hammond scanner) ===== -->
+  <PARAM id="CHORUS_DEPTH" value="0.0"/>     <!-- Off - Hammond has its own -->
+  <PARAM id="CHORUS_RATE" value="2.0"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  
+  <!-- ===== REVERB ===== -->
+  <PARAM id="REVERB_MIX" value="0.20"/>
+  <PARAM id="REVERB_SIZE" value="0.45"/>
+  <PARAM id="REVERB_DECAY" value="0.55"/>
+  <PARAM id="REVERB_PREDELAY" value="15.0"/>
+  <PARAM id="REVERB_DAMPING" value="0.4"/>
+  <PARAM id="REVERB_WIDTH" value="1.0"/>
+  <PARAM id="REVERB_ENABLED" value="1"/>
+  
+  <!-- ===== MASTER ===== -->
+  <PARAM id="VOLUME" value="0.65"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+  
+</PRESET>

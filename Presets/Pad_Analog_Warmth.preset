@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ANALOG WARMTH - Vintage Moog-Style Pad
+  
+  DISTINCT CHARACTER: Pure subtractive synthesis, NO digital tricks
+  - Single detuned SAW oscillators only - classic analog
+  - NO FM, NO ring mod, NO wavefold - pure filtering
+  - Heavy tube saturation = warm harmonic distortion
+  - Low cutoff with moderate resonance = thick and creamy
+  - LFO on PITCH = vintage vibrato/drift
+  - Mono delay (no ping pong) = vintage tape echo
+  - Small room reverb = intimate, not huge
+  - Lo-fi bitcrush = vintage DAC character
+  
+  Think: Moog Memorymoog, Oberheim OB-X, vintage analog warmth
+-->
+<PRESET name="Analog Warmth" engine="Subtractive">
+  <PARAM id="ENGINE_MODE" value="0"/>
+  
+  <!-- DUAL SAW - classic analog -->
+  <PARAM id="OSC_TYPE" value="1"/>
+  <PARAM id="OSC2_TYPE" value="1"/>
+  <PARAM id="OSC_MIX" value="0.5"/>
+  <PARAM id="OSC_DETUNE" value="0.04"/>
+  
+  <!-- NO unison - vintage mono/duo feel -->
+  <PARAM id="UNISON_VOICES" value="1"/>
+  <PARAM id="UNISON_SPREAD" value="0.0"/>
+  
+  <!-- PURE SUBTRACTIVE - no digital synthesis -->
+  <PARAM id="FM_AMOUNT" value="0.0"/>
+  <PARAM id="FM_RATIO" value="1.0"/>
+  <PARAM id="RING_MOD_AMOUNT" value="0.0"/>
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.0"/>
+  
+  <!-- LOW cutoff = thick and warm -->
+  <PARAM id="FILTER_CUTOFF" value="1200"/>
+  <PARAM id="FILTER_RESONANCE" value="1.2"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.35"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- Medium-slow attack - not too slow -->
+  <PARAM id="ATTACK" value="0.5"/>
+  <PARAM id="DECAY" value="0.4"/>
+  <PARAM id="SUSTAIN" value="0.9"/>
+  <PARAM id="RELEASE" value="1.2"/>
+  
+  <PARAM id="FILTER_ATTACK" value="0.8"/>
+  <PARAM id="FILTER_DECAY" value="0.6"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.55"/>
+  <PARAM id="FILTER_RELEASE" value="1.0"/>
+  
+  <!-- HEAVY TUBE SATURATION = analog warmth -->
+  <PARAM id="DRIVE" value="0.5"/>
+  <PARAM id="SATURATION_TYPE" value="3"/>
+  <PARAM id="BITCRUSH" value="12"/>
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="3"/>
+  
+  <!-- LFO on PITCH = vintage vibrato -->
+  <PARAM id="LFO_RATE" value="5.5"/>
+  <PARAM id="LFO_DEPTH" value="0.06"/>
+  <PARAM id="LFO_TARGET" value="0"/>
+  <PARAM id="LFO_ENABLED" value="1"/>
+  <PARAM id="CHAOS_AMOUNT" value="0.15"/>
+  
+  <!-- Subtle chorus -->
+  <PARAM id="CHORUS_DEPTH" value="0.25"/>
+  <PARAM id="CHORUS_RATE" value="0.8"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  
+  <!-- MONO tape delay - vintage -->
+  <PARAM id="DELAY_MIX" value="0.18"/>
+  <PARAM id="DELAY_TIME" value="0.375"/>
+  <PARAM id="DELAY_FEEDBACK" value="0.35"/>
+  <PARAM id="DELAY_PINGPONG" value="0"/>
+  <PARAM id="DELAY_ENABLED" value="1"/>
+  
+  <!-- SMALL warm room - intimate -->
+  <PARAM id="REVERB_MIX" value="0.25"/>
+  <PARAM id="REVERB_SIZE" value="0.35"/>
+  <PARAM id="REVERB_DECAY" value="0.4"/>
+  <PARAM id="REVERB_PREDELAY" value="10.0"/>
+  <PARAM id="REVERB_DAMPING" value="0.75"/>
+  <PARAM id="REVERB_WIDTH" value="0.5"/>
+  <PARAM id="REVERB_ENABLED" value="1"/>
+  
+  <PARAM id="VOLUME" value="0.6"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+</PRESET>

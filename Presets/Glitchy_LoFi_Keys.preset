@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Glitchy Lo-Fi Keys
+  
+  A broken, vintage digital keyboard sound.
+  Uses triangle wave through bitcrush + sample rate reduction
+  for that classic 80s sampler / early digital piano vibe.
+  Ring mod adds metallic bell-like overtones.
+  Chaos LFO creates unpredictable movement.
+  
+  Think: Fairlight CMI, early Casio, broken Yamaha DX
+-->
+<PRESET name="Glitchy Lo-Fi Keys" engine="Subtractive">
+  
+  <PARAM id="ENGINE_MODE" value="0"/>
+  
+  <!-- TRIANGLE + SINE for mellow digital character -->
+  <PARAM id="OSC_TYPE" value="3"/>           <!-- Triangle - soft, odd harmonics -->
+  <PARAM id="OSC2_TYPE" value="0"/>          <!-- Sine - pure sub -->
+  <PARAM id="OSC_MIX" value="0.7"/>          <!-- Mostly triangle -->
+  <PARAM id="OSC_DETUNE" value="0.08"/>
+  
+  <!-- NO UNISON - clean single voice -->
+  <PARAM id="UNISON_VOICES" value="1"/>
+  <PARAM id="UNISON_SPREAD" value="0.0"/>
+  
+  <!-- RING MOD - metallic bell overtones -->
+  <PARAM id="RING_MOD_AMOUNT" value="0.25"/>
+  
+  <!-- FM - subtle inharmonic content -->
+  <PARAM id="FM_AMOUNT" value="0.15"/>
+  <PARAM id="FM_RATIO" value="3.5"/>         <!-- Non-integer = inharmonic -->
+  
+  <!-- NO WAVEFOLD -->
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.0"/>
+  <PARAM id="WAVETABLE_POS" value="0.0"/>
+  
+  <!-- MOOG FILTER - warm lowpass -->
+  <PARAM id="FILTER_CUTOFF" value="3500"/>
+  <PARAM id="FILTER_RESONANCE" value="0.8"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.4"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- PLUCKY ENVELOPE -->
+  <PARAM id="ATTACK" value="0.002"/>
+  <PARAM id="DECAY" value="0.8"/>
+  <PARAM id="SUSTAIN" value="0.3"/>
+  <PARAM id="RELEASE" value="0.5"/>
+  
+  <!-- FILTER ENVELOPE - quick pluck -->
+  <PARAM id="FILTER_ATTACK" value="0.001"/>
+  <PARAM id="FILTER_DECAY" value="0.4"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.2"/>
+  <PARAM id="FILTER_RELEASE" value="0.3"/>
+  
+  <!-- LO-FI DESTRUCTION -->
+  <PARAM id="BITCRUSH" value="8.0"/>         <!-- 8-bit crunch -->
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="6.0"/> <!-- Aliasing artifacts -->
+  <PARAM id="DRIVE" value="0.0"/>            <!-- No drive - keep digital -->
+  <PARAM id="SATURATION_TYPE" value="0"/>    <!-- Off -->
+  
+  <!-- CHAOS LFO - unpredictable wobble -->
+  <PARAM id="LFO_RATE" value="4.5"/>
+  <PARAM id="LFO_DEPTH" value="0.12"/>
+  <PARAM id="LFO_TARGET" value="1"/>         <!-- Filter -->
+  <PARAM id="CHAOS_AMOUNT" value="0.35"/>    <!-- Chaotic modulation! -->
+  <PARAM id="LFO_ENABLED" value="1"/>
+  
+  <!-- Analog drift off - keep digital -->
+  <PARAM id="RANDOM_PITCH" value="0.0"/>
+  <PARAM id="ANALOG_DRIFT" value="0.0"/>
+  
+  <!-- DELAY - tape echo vibe -->
+  <PARAM id="DELAY_MIX" value="0.22"/>
+  <PARAM id="DELAY_TIME" value="0.285"/>
+  <PARAM id="DELAY_FEEDBACK" value="0.45"/>
+  <PARAM id="DELAY_PINGPONG" value="1"/>
+  <PARAM id="DELAY_ENABLED" value="1"/>
+  
+  <!-- CHORUS - subtle width -->
+  <PARAM id="CHORUS_DEPTH" value="0.18"/>
+  <PARAM id="CHORUS_RATE" value="0.8"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  
+  <!-- REVERB - small room -->
+  <PARAM id="REVERB_MIX" value="0.20"/>
+  <PARAM id="REVERB_SIZE" value="0.35"/>
+  <PARAM id="REVERB_DECAY" value="0.40"/>
+  <PARAM id="REVERB_PREDELAY" value="8.0"/>
+  <PARAM id="REVERB_DAMPING" value="0.6"/>
+  <PARAM id="REVERB_WIDTH" value="0.8"/>
+  <PARAM id="REVERB_ENABLED" value="1"/>
+  
+  <!-- Hammond OFF -->
+  <PARAM id="DRAWBAR_16" value="0.0"/>
+  <PARAM id="DRAWBAR_5_1_3" value="0.0"/>
+  <PARAM id="DRAWBAR_8" value="0.0"/>
+  <PARAM id="DRAWBAR_4" value="0.0"/>
+  <PARAM id="DRAWBAR_2_2_3" value="0.0"/>
+  <PARAM id="DRAWBAR_2" value="0.0"/>
+  <PARAM id="DRAWBAR_1_3_5" value="0.0"/>
+  <PARAM id="DRAWBAR_1_1_3" value="0.0"/>
+  <PARAM id="DRAWBAR_1" value="0.0"/>
+  
+  <PARAM id="VOLUME" value="0.58"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+  
+</PRESET>

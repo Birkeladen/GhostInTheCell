@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Wavefold Growl Lead - Aggressive dubstep/bass music lead
+-->
+<PRESET name="Wavefold Growl Lead" engine="Subtractive">
+  <PARAM id="ENGINE_MODE" value="0"/>
+  
+  <!-- Triangle into wavefolder = rich harmonics -->
+  <PARAM id="OSC_TYPE" value="3"/>
+  <PARAM id="OSC2_TYPE" value="1"/>
+  <PARAM id="OSC_MIX" value="0.6"/>
+  <PARAM id="OSC_DETUNE" value="0.08"/>
+  <PARAM id="UNISON_VOICES" value="3"/>
+  <PARAM id="UNISON_SPREAD" value="0.2"/>
+  
+  <!-- HEAVY wavefold for growl -->
+  <PARAM id="FM_AMOUNT" value="0.0"/>
+  <PARAM id="RING_MOD_AMOUNT" value="0.15"/>
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.7"/>
+  
+  <!-- Mid-range filter for body -->
+  <PARAM id="FILTER_CUTOFF" value="4000"/>
+  <PARAM id="FILTER_RESONANCE" value="1.2"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.6"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- Aggressive punchy envelope -->
+  <PARAM id="ATTACK" value="0.001"/>
+  <PARAM id="DECAY" value="0.2"/>
+  <PARAM id="SUSTAIN" value="0.75"/>
+  <PARAM id="RELEASE" value="0.15"/>
+  
+  <PARAM id="FILTER_ATTACK" value="0.001"/>
+  <PARAM id="FILTER_DECAY" value="0.25"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.35"/>
+  <PARAM id="FILTER_RELEASE" value="0.1"/>
+  
+  <!-- Heavy saturation -->
+  <PARAM id="DRIVE" value="0.65"/>
+  <PARAM id="SATURATION_TYPE" value="3"/>
+  <PARAM id="BITCRUSH" value="16"/>
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="1"/>
+  
+  <!-- LFO on filter for movement -->
+  <PARAM id="LFO_RATE" value="5.0"/>
+  <PARAM id="LFO_DEPTH" value="0.35"/>
+  <PARAM id="LFO_TARGET" value="1"/>
+  <PARAM id="LFO_ENABLED" value="1"/>
+  
+  <PARAM id="REVERB_ENABLED" value="0"/>
+  <PARAM id="DELAY_ENABLED" value="0"/>
+  <PARAM id="CHORUS_ENABLED" value="0"/>
+  
+  <PARAM id="VOLUME" value="0.5"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+</PRESET>

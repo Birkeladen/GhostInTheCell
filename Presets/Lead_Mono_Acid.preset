@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Mono Acid Lead - TB-303 style squelchy bass/lead
+-->
+<PRESET name="Mono Acid Lead" engine="Subtractive">
+  <PARAM id="ENGINE_MODE" value="0"/>
+  
+  <!-- Single saw - mono, no unison -->
+  <PARAM id="OSC_TYPE" value="1"/>
+  <PARAM id="OSC2_TYPE" value="2"/>
+  <PARAM id="OSC_MIX" value="0.15"/>
+  <PARAM id="OSC_DETUNE" value="0.0"/>
+  <PARAM id="UNISON_VOICES" value="1"/>
+  <PARAM id="UNISON_SPREAD" value="0.0"/>
+  
+  <PARAM id="FM_AMOUNT" value="0.0"/>
+  <PARAM id="RING_MOD_AMOUNT" value="0.0"/>
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.0"/>
+  
+  <!-- THE ACID SOUND: Low cutoff, HIGH resonance, big envelope -->
+  <PARAM id="FILTER_CUTOFF" value="1200"/>
+  <PARAM id="FILTER_RESONANCE" value="2.8"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.85"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- Super snappy envelope -->
+  <PARAM id="ATTACK" value="0.001"/>
+  <PARAM id="DECAY" value="0.08"/>
+  <PARAM id="SUSTAIN" value="0.5"/>
+  <PARAM id="RELEASE" value="0.05"/>
+  
+  <PARAM id="FILTER_ATTACK" value="0.001"/>
+  <PARAM id="FILTER_DECAY" value="0.15"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.1"/>
+  <PARAM id="FILTER_RELEASE" value="0.05"/>
+  
+  <!-- Gritty drive -->
+  <PARAM id="DRIVE" value="0.5"/>
+  <PARAM id="SATURATION_TYPE" value="2"/>
+  <PARAM id="BITCRUSH" value="16"/>
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="1"/>
+  
+  <PARAM id="LFO_ENABLED" value="0"/>
+  <PARAM id="REVERB_ENABLED" value="0"/>
+  <PARAM id="DELAY_ENABLED" value="0"/>
+  <PARAM id="CHORUS_ENABLED" value="0"/>
+  
+  <PARAM id="VOLUME" value="0.6"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+</PRESET>

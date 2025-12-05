@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPECTRAL MORPH LEAD - Groundbreaking Hybrid Lead
+  
+  Combines FM + Wavefold + Ring Mod for constantly evolving harmonics.
+  The secret: Triangle wave through heavy wavefold creates rich odd harmonics,
+  FM adds inharmonic sidebands, ring mod creates metallic shimmer.
+  Chaos LFO modulates wavefold for organic, breathing movement.
+  
+  Sound character: Starts bright and aggressive, filter sweep reveals
+  the complex harmonic structure. Not a static sound - it LIVES.
+  
+  Use: Cutting through any mix, emotional leads, cinematic moments
+-->
+<PRESET name="Spectral Morph Lead" engine="Subtractive">
+  <PARAM id="ENGINE_MODE" value="0"/>
+  
+  <!-- TRIANGLE base - odd harmonics only, perfect for wavefold -->
+  <PARAM id="OSC_TYPE" value="3"/>
+  <PARAM id="OSC2_TYPE" value="0"/>
+  <PARAM id="OSC_MIX" value="0.15"/>
+  <PARAM id="OSC_DETUNE" value="0.04"/>
+  
+  <!-- 5-voice unison for width without mush -->
+  <PARAM id="UNISON_VOICES" value="5"/>
+  <PARAM id="UNISON_SPREAD" value="0.25"/>
+  
+  <!-- FM adds inharmonic complexity - non-integer ratio -->
+  <PARAM id="FM_AMOUNT" value="0.22"/>
+  <PARAM id="FM_RATIO" value="3.14159"/>
+  
+  <!-- Ring mod for metallic shimmer -->
+  <PARAM id="RING_MOD_AMOUNT" value="0.12"/>
+  
+  <!-- HEAVY wavefold - the secret sauce -->
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.55"/>
+  
+  <!-- Filter: mid cutoff, high res for character -->
+  <PARAM id="FILTER_CUTOFF" value="3200"/>
+  <PARAM id="FILTER_RESONANCE" value="1.8"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.65"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- Punchy attack, medium sustain -->
+  <PARAM id="ATTACK" value="0.003"/>
+  <PARAM id="DECAY" value="0.25"/>
+  <PARAM id="SUSTAIN" value="0.7"/>
+  <PARAM id="RELEASE" value="0.4"/>
+  
+  <!-- Filter envelope - fast attack, slow decay reveals harmonics -->
+  <PARAM id="FILTER_ATTACK" value="0.001"/>
+  <PARAM id="FILTER_DECAY" value="0.6"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.35"/>
+  <PARAM id="FILTER_RELEASE" value="0.5"/>
+  
+  <!-- Tube saturation for warmth -->
+  <PARAM id="DRIVE" value="0.35"/>
+  <PARAM id="SATURATION_TYPE" value="3"/>
+  <PARAM id="BITCRUSH" value="16"/>
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="1"/>
+  
+  <!-- LFO targets WAVEFOLD for organic movement -->
+  <PARAM id="LFO_RATE" value="2.8"/>
+  <PARAM id="LFO_DEPTH" value="0.25"/>
+  <PARAM id="LFO_TARGET" value="4"/>
+  <PARAM id="LFO_ENABLED" value="1"/>
+  
+  <!-- Chaos adds unpredictability -->
+  <PARAM id="CHAOS_AMOUNT" value="0.18"/>
+  
+  <!-- Subtle pitch envelope for attack punch -->
+  <PARAM id="PITCH_ENV_AMOUNT" value="2.0"/>
+  <PARAM id="PITCH_ENV_DECAY" value="0.04"/>
+  
+  <!-- Stereo delay for space -->
+  <PARAM id="DELAY_MIX" value="0.18"/>
+  <PARAM id="DELAY_TIME" value="0.333"/>
+  <PARAM id="DELAY_FEEDBACK" value="0.35"/>
+  <PARAM id="DELAY_PINGPONG" value="1"/>
+  <PARAM id="DELAY_ENABLED" value="1"/>
+  
+  <!-- Light chorus for width -->
+  <PARAM id="CHORUS_DEPTH" value="0.2"/>
+  <PARAM id="CHORUS_RATE" value="0.8"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  
+  <!-- Medium reverb - present but not washy -->
+  <PARAM id="REVERB_MIX" value="0.25"/>
+  <PARAM id="REVERB_SIZE" value="0.55"/>
+  <PARAM id="REVERB_DECAY" value="0.5"/>
+  <PARAM id="REVERB_DAMPING" value="0.4"/>
+  <PARAM id="REVERB_WIDTH" value="1.0"/>
+  <PARAM id="REVERB_ENABLED" value="1"/>
+  
+  <PARAM id="VOLUME" value="0.55"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+</PRESET>

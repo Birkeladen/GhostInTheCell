@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Warm Church Organ
+  Clean, musical, no noise - beautiful pipe organ character
+-->
+<PRESET name="Warm Church Organ" engine="HammondB3">
+  
+  <PARAM id="ENGINE_MODE" value="1"/>
+  
+  <!-- WARM FULL REGISTRATION - Musical and clean -->
+  <PARAM id="DRAWBAR_16" value="0.7"/>       <!-- Warm sub -->
+  <PARAM id="DRAWBAR_5_1_3" value="0.5"/>    <!-- Rich quint -->
+  <PARAM id="DRAWBAR_8" value="1.0"/>        <!-- Full fundamental -->
+  <PARAM id="DRAWBAR_4" value="0.6"/>        <!-- Present octave -->
+  <PARAM id="DRAWBAR_2_2_3" value="0.3"/>    <!-- Color -->
+  <PARAM id="DRAWBAR_2" value="0.2"/>        <!-- Brightness -->
+  <PARAM id="DRAWBAR_1_3_5" value="0.0"/>    <!-- Off -->
+  <PARAM id="DRAWBAR_1_1_3" value="0.0"/>    <!-- Off -->
+  <PARAM id="DRAWBAR_1" value="0.0"/>        <!-- Off -->
+  
+  <!-- CLEAN - No noise sources -->
+  <PARAM id="KEY_CLICK" value="0.0"/>        <!-- No click -->
+  <PARAM id="LEAKAGE" value="0.0"/>          <!-- NO leakage = no noise -->
+  
+  <!-- C3 chorus for richness -->
+  <PARAM id="VIBRATO_MODE" value="6"/>
+  
+  <!-- No percussion -->
+  <PARAM id="PERCUSSION_ON" value="0"/>
+  <PARAM id="PERCUSSION_HARMONIC" value="0"/>
+  <PARAM id="PERCUSSION_VOLUME" value="0"/>
+  <PARAM id="PERCUSSION_DECAY" value="0"/>
+  
+  <!-- Slow Leslie -->
+  <PARAM id="ROTARY_FAST" value="0"/>
+  <PARAM id="ROTARY_MIX" value="0.7"/>
+  
+  <!-- No drive -->
+  <PARAM id="DRIVE" value="0.0"/>
+  
+  <!-- Organ envelope -->
+  <PARAM id="ATTACK" value="0.02"/>
+  <PARAM id="DECAY" value="0.1"/>
+  <PARAM id="SUSTAIN" value="1.0"/>
+  <PARAM id="RELEASE" value="0.25"/>
+  
+  <!-- Open filter -->
+  <PARAM id="FILTER_CUTOFF" value="12000"/>
+  <PARAM id="FILTER_RESONANCE" value="0.0"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.0"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <PARAM id="FILTER_ATTACK" value="0.01"/>
+  <PARAM id="FILTER_DECAY" value="0.1"/>
+  <PARAM id="FILTER_SUSTAIN" value="1.0"/>
+  <PARAM id="FILTER_RELEASE" value="0.2"/>
+  
+  <!-- No LFO -->
+  <PARAM id="LFO_RATE" value="5.0"/>
+  <PARAM id="LFO_DEPTH" value="0.0"/>
+  <PARAM id="LFO_TARGET" value="1"/>
+  <PARAM id="LFO_ENABLED" value="1"/>
+  
+  <!-- No delay -->
+  <PARAM id="DELAY_MIX" value="0.0"/>
+  <PARAM id="DELAY_TIME" value="0.5"/>
+  <PARAM id="DELAY_FEEDBACK" value="0.3"/>
+  <PARAM id="DELAY_PINGPONG" value="0"/>
+  <PARAM id="DELAY_ENABLED" value="1"/>
+  
+  <!-- No chorus -->
+  <PARAM id="CHORUS_DEPTH" value="0.0"/>
+  <PARAM id="CHORUS_RATE" value="2.0"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  
+  <!-- Church reverb -->
+  <PARAM id="REVERB_MIX" value="0.35"/>
+  <PARAM id="REVERB_SIZE" value="0.75"/>
+  <PARAM id="REVERB_DECAY" value="0.70"/>
+  <PARAM id="REVERB_PREDELAY" value="25.0"/>
+  <PARAM id="REVERB_DAMPING" value="0.5"/>
+  <PARAM id="REVERB_WIDTH" value="1.0"/>
+  <PARAM id="REVERB_ENABLED" value="1"/>
+  
+  <PARAM id="VOLUME" value="0.55"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+  
+</PRESET>

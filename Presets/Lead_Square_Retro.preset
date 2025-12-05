@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Retro Square Lead - 8-bit chiptune style
+-->
+<PRESET name="Retro Square Lead" engine="Subtractive">
+  <PARAM id="ENGINE_MODE" value="0"/>
+  
+  <!-- Pure square wave, slight detune -->
+  <PARAM id="OSC_TYPE" value="2"/>
+  <PARAM id="OSC2_TYPE" value="2"/>
+  <PARAM id="OSC_MIX" value="0.3"/>
+  <PARAM id="OSC_DETUNE" value="0.12"/>
+  <PARAM id="UNISON_VOICES" value="1"/>
+  <PARAM id="UNISON_SPREAD" value="0.0"/>
+  
+  <PARAM id="FM_AMOUNT" value="0.0"/>
+  <PARAM id="RING_MOD_AMOUNT" value="0.0"/>
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.0"/>
+  
+  <!-- Slightly filtered for warmth -->
+  <PARAM id="FILTER_CUTOFF" value="8000"/>
+  <PARAM id="FILTER_RESONANCE" value="0.3"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.15"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- Punchy, game-like envelope -->
+  <PARAM id="ATTACK" value="0.001"/>
+  <PARAM id="DECAY" value="0.15"/>
+  <PARAM id="SUSTAIN" value="0.85"/>
+  <PARAM id="RELEASE" value="0.1"/>
+  
+  <PARAM id="FILTER_ATTACK" value="0.001"/>
+  <PARAM id="FILTER_DECAY" value="0.1"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.7"/>
+  <PARAM id="FILTER_RELEASE" value="0.08"/>
+  
+  <!-- Lo-fi character: bit crush -->
+  <PARAM id="DRIVE" value="0.0"/>
+  <PARAM id="SATURATION_TYPE" value="0"/>
+  <PARAM id="BITCRUSH" value="10"/>
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="2"/>
+  
+  <PARAM id="LFO_ENABLED" value="0"/>
+  
+  <!-- Subtle chorus for width -->
+  <PARAM id="CHORUS_DEPTH" value="0.15"/>
+  <PARAM id="CHORUS_RATE" value="1.2"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  <PARAM id="REVERB_ENABLED" value="0"/>
+  <PARAM id="DELAY_ENABLED" value="0"/>
+  
+  <PARAM id="VOLUME" value="0.5"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+</PRESET>

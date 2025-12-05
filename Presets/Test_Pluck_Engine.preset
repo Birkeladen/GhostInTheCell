@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Test Pluck Engine - COMPREHENSIVE
+  Tests ALL Karplus-Strong physical modeling parameters.
+  Clean acoustic guitar-like sound with full feature showcase.
+-->
+<PRESET name="Test Pluck Engine" engine="Pluck">
+  
+  <!-- ===== ENGINE SELECTION ===== -->
+  <PARAM id="ENGINE_MODE" value="2"/>
+  
+  <!-- ===== EXCITATION MODE ===== -->
+  <!-- 0=Noise (guitar), 1=Impulse (harpsichord), 2=Sawtooth (bowed), 3=Triangle (harp), 4=Hammer (piano) -->
+  <PARAM id="PLUCK_EXCITE_MODE" value="0"/>  <!-- Noise burst - classic guitar -->
+  
+  <!-- ===== STRING PHYSICAL MODELING ===== -->
+  <PARAM id="PLUCK_POSITION" value="0.28"/>  <!-- Pluck position (0=bridge, 1=middle) -->
+  <PARAM id="PLUCK_PICKUP" value="0.32"/>    <!-- Pickup position (0-1) -->
+  <PARAM id="PLUCK_STRINGS" value="2"/>      <!-- Number of strings per note (1-6) -->
+  
+  <!-- ===== BODY RESONANCE ===== -->
+  <PARAM id="PLUCK_BODY" value="0.50"/>      <!-- Body resonance amount (0-1) -->
+  <PARAM id="PLUCK_BODY_FREQ" value="165"/>  <!-- Body resonance frequency (80-400 Hz) -->
+  
+  <!-- ===== TONE SHAPING (PIANO_* params used by PluckEngine) ===== -->
+  <PARAM id="PIANO_BRIGHTNESS" value="0.58"/>    <!-- String brightness (0.3-0.95) -->
+  <PARAM id="PIANO_STIFFNESS" value="0.003"/>    <!-- Inharmonicity/dispersion (0-0.015) -->
+  <PARAM id="PIANO_DAMPING" value="0.9978"/>     <!-- Decay rate (0.995-0.9999) -->
+  <PARAM id="PIANO_HAMMER_HARDNESS" value="0.5"/> <!-- Attack character (0-1) -->
+  <PARAM id="PIANO_HAMMER_NOISE" value="0.28"/>  <!-- Attack noise amount (0-1) -->
+  <PARAM id="PIANO_DETUNE" value="0.12"/>        <!-- String pair detuning (0-1) -->
+  <PARAM id="PIANO_SYMPATHETIC" value="0.5"/>    <!-- Sympathetic resonance (0-1) -->
+  <PARAM id="PIANO_SOUNDBOARD" value="0.7"/>     <!-- Soundboard resonance (0-1) -->
+  <PARAM id="PIANO_DAMPER_NOISE" value="0.5"/>   <!-- Release noise (0-1) -->
+  <PARAM id="PIANO_STEREO_WIDTH" value="0.50"/>  <!-- Note panning spread (0-1) -->
+  
+  <!-- ===== AMP ENVELOPE ===== -->
+  <PARAM id="ATTACK" value="0.0005"/>        <!-- Near-instant attack -->
+  <PARAM id="DECAY" value="3.0"/>            <!-- Long natural decay -->
+  <PARAM id="SUSTAIN" value="0.0"/>          <!-- No sustain (plucked) -->
+  <PARAM id="RELEASE" value="0.45"/>         <!-- Natural release -->
+  
+  <!-- ===== FILTER ===== -->
+  <PARAM id="FILTER_CUTOFF" value="7500"/>
+  <PARAM id="FILTER_RESONANCE" value="0.12"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.0"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- ===== FILTER ENVELOPE ===== -->
+  <PARAM id="FILTER_ATTACK" value="0.001"/>
+  <PARAM id="FILTER_DECAY" value="0.5"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.0"/>
+  <PARAM id="FILTER_RELEASE" value="0.3"/>
+  
+  <!-- ===== LFO (subtle vibrato) ===== -->
+  <PARAM id="LFO_RATE" value="5.5"/>
+  <PARAM id="LFO_DEPTH" value="0.0"/>        <!-- Off for clean guitar -->
+  <PARAM id="LFO_TARGET" value="0"/>         <!-- Pitch -->
+  <PARAM id="LFO_ENABLED" value="1"/>
+  
+  <!-- ===== DELAY ===== -->
+  <PARAM id="DELAY_MIX" value="0.0"/>        <!-- Off for clean test -->
+  <PARAM id="DELAY_TIME" value="0.333"/>
+  <PARAM id="DELAY_FEEDBACK" value="0.35"/>
+  <PARAM id="DELAY_PINGPONG" value="0"/>
+  <PARAM id="DELAY_ENABLED" value="1"/>
+  
+  <!-- ===== CHORUS ===== -->
+  <PARAM id="CHORUS_DEPTH" value="0.0"/>     <!-- Off for clean test -->
+  <PARAM id="CHORUS_RATE" value="1.5"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  
+  <!-- ===== REVERB ===== -->
+  <PARAM id="REVERB_MIX" value="0.22"/>
+  <PARAM id="REVERB_SIZE" value="0.38"/>
+  <PARAM id="REVERB_DECAY" value="0.45"/>
+  <PARAM id="REVERB_PREDELAY" value="12.0"/>
+  <PARAM id="REVERB_DAMPING" value="0.5"/>
+  <PARAM id="REVERB_WIDTH" value="0.85"/>
+  <PARAM id="REVERB_ENABLED" value="1"/>
+  
+  <!-- ===== MASTER ===== -->
+  <PARAM id="VOLUME" value="0.72"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+  
+</PRESET>

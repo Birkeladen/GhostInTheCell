@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Test Subtractive Synth - COMPREHENSIVE
+  Tests ALL Subtractive synthesis engine parameters.
+  Classic analog-style pad with filter sweep, unison, and full effects.
+-->
+<PRESET name="Test Subtractive Synth" engine="Subtractive">
+  
+  <!-- ===== ENGINE SELECTION ===== -->
+  <PARAM id="ENGINE_MODE" value="0"/>
+  
+  <!-- ===== OSCILLATOR 1 ===== -->
+  <!-- 0=Sine, 1=Saw, 2=Square, 3=Triangle -->
+  <PARAM id="OSC_TYPE" value="1"/>           <!-- Sawtooth -->
+  <PARAM id="OSC_DETUNE" value="0.12"/>      <!-- Slight detune for thickness -->
+  
+  <!-- ===== OSCILLATOR 2 ===== -->
+  <!-- 0=Sine, 1=Saw, 2=Square, 3=Triangle, 4=Noise -->
+  <PARAM id="OSC2_TYPE" value="2"/>          <!-- Square -->
+  <PARAM id="OSC_MIX" value="0.65"/>         <!-- Osc1/Osc2 mix -->
+  
+  <!-- ===== UNISON (JP-8000 Style Supersaw) ===== -->
+  <PARAM id="UNISON_VOICES" value="5"/>      <!-- 1-7 voices -->
+  <PARAM id="UNISON_SPREAD" value="0.35"/>   <!-- Detune spread (0-1) -->
+  
+  <!-- ===== FM SYNTHESIS ===== -->
+  <PARAM id="FM_AMOUNT" value="0.12"/>       <!-- FM modulation depth -->
+  <PARAM id="FM_RATIO" value="2.0"/>         <!-- Modulator frequency ratio -->
+  
+  <!-- ===== RING MODULATION ===== -->
+  <PARAM id="RING_MOD_AMOUNT" value="0.0"/>  <!-- Ring mod mix -->
+  
+  <!-- ===== WAVEFOLD ===== -->
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.08"/> <!-- Wavefolder intensity -->
+  
+  <!-- ===== WAVETABLE ===== -->
+  <PARAM id="WAVETABLE_POS" value="0.0"/>    <!-- Wavetable position -->
+  
+  <!-- ===== MOOG LADDER FILTER ===== -->
+  <PARAM id="FILTER_CUTOFF" value="1500.0"/> <!-- 20-20000 Hz -->
+  <PARAM id="FILTER_RESONANCE" value="1.5"/> <!-- 0-4 (self-oscillation at 4) -->
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.55"/> <!-- Envelope modulation depth -->
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- ===== AMP ENVELOPE ===== -->
+  <PARAM id="ATTACK" value="0.12"/>          <!-- 0.001-2.0s -->
+  <PARAM id="DECAY" value="0.45"/>           <!-- 0.001-2.0s -->
+  <PARAM id="SUSTAIN" value="0.65"/>         <!-- 0-1 -->
+  <PARAM id="RELEASE" value="0.55"/>         <!-- 0.001-5.0s -->
+  
+  <!-- ===== FILTER ENVELOPE ===== -->
+  <PARAM id="FILTER_ATTACK" value="0.05"/>
+  <PARAM id="FILTER_DECAY" value="0.6"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.25"/>
+  <PARAM id="FILTER_RELEASE" value="0.45"/>
+  
+  <!-- ===== DISTORTION / NON-LINEAR ===== -->
+  <PARAM id="DRIVE" value="0.15"/>           <!-- Overdrive (0-1) -->
+  <PARAM id="BITCRUSH" value="16.0"/>        <!-- Bit depth (1-16, 16=off) -->
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="1.0"/> <!-- SR reduction (1=off, 50=max) -->
+  <!-- SATURATION_TYPE: 0=Off, 1=Soft, 2=Hard, 3=Tube, 4=Fold -->
+  <PARAM id="SATURATION_TYPE" value="1"/>    <!-- Soft saturation -->
+  
+  <!-- ===== LFO MODULATION ===== -->
+  <PARAM id="LFO_RATE" value="3.5"/>         <!-- 0.01-20 Hz -->
+  <PARAM id="LFO_DEPTH" value="0.20"/>       <!-- Modulation depth (0-1) -->
+  <!-- LFO_TARGET: 0=Pitch, 1=Filter, 2=Volume, 3=FM, 4=Wavefold -->
+  <PARAM id="LFO_TARGET" value="1"/>         <!-- Filter -->
+  <PARAM id="LFO_ENABLED" value="1"/>
+  
+  <!-- ===== ANALOG CHARACTER ===== -->
+  <PARAM id="RANDOM_PITCH" value="0.0"/>     <!-- Random pitch variation -->
+  <PARAM id="ANALOG_DRIFT" value="0.0"/>     <!-- Slow pitch drift -->
+  <PARAM id="CHAOS_AMOUNT" value="0.05"/>    <!-- Chaotic LFO modulation -->
+  
+  <!-- ===== DELAY ===== -->
+  <PARAM id="DELAY_MIX" value="0.18"/>
+  <PARAM id="DELAY_TIME" value="0.375"/>     <!-- 1/8 note at 120bpm -->
+  <PARAM id="DELAY_FEEDBACK" value="0.40"/>
+  <PARAM id="DELAY_PINGPONG" value="1"/>     <!-- Stereo ping-pong -->
+  <PARAM id="DELAY_ENABLED" value="1"/>
+  
+  <!-- ===== CHORUS ===== -->
+  <PARAM id="CHORUS_DEPTH" value="0.25"/>
+  <PARAM id="CHORUS_RATE" value="1.8"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  
+  <!-- ===== REVERB ===== -->
+  <PARAM id="REVERB_MIX" value="0.28"/>
+  <PARAM id="REVERB_SIZE" value="0.55"/>
+  <PARAM id="REVERB_DECAY" value="0.65"/>
+  <PARAM id="REVERB_PREDELAY" value="20.0"/>
+  <PARAM id="REVERB_DAMPING" value="0.45"/>
+  <PARAM id="REVERB_WIDTH" value="1.0"/>
+  <PARAM id="REVERB_ENABLED" value="1"/>
+  
+  <!-- ===== HAMMOND DRAWBARS (OFF for Subtractive) ===== -->
+  <PARAM id="DRAWBAR_16" value="0.0"/>
+  <PARAM id="DRAWBAR_5_1_3" value="0.0"/>
+  <PARAM id="DRAWBAR_8" value="0.0"/>
+  <PARAM id="DRAWBAR_4" value="0.0"/>
+  <PARAM id="DRAWBAR_2_2_3" value="0.0"/>
+  <PARAM id="DRAWBAR_2" value="0.0"/>
+  <PARAM id="DRAWBAR_1_3_5" value="0.0"/>
+  <PARAM id="DRAWBAR_1_1_3" value="0.0"/>
+  <PARAM id="DRAWBAR_1" value="0.0"/>
+  
+  <!-- ===== MASTER ===== -->
+  <PARAM id="VOLUME" value="0.60"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+  
+</PRESET>

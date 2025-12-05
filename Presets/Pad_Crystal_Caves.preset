@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CRYSTAL CAVES - Pure FM Bell Pad
+  
+  DISTINCT CHARACTER: FM synthesis ONLY, clean and crystalline
+  - SINE oscillator with HEAVY FM = bell-like partials
+  - FM ratio 7.0 = inharmonic metallic bells (not 4.0 which is too tonal)
+  - NO saturation, NO bitcrush = pristine digital clarity
+  - HIGH filter wide open = all the shimmer
+  - LFO modulates FM amount = bells constantly evolving
+  - MASSIVE reverb = infinite crystalline space
+  - Long attack = slow ethereal swells
+  
+  Think: DX7 electric piano, Yamaha FM bells, glass harmonics
+-->
+<PRESET name="Crystal Caves" engine="Subtractive">
+  <PARAM id="ENGINE_MODE" value="0"/>
+  
+  <!-- PURE SINE - FM carrier -->
+  <PARAM id="OSC_TYPE" value="0"/>
+  <PARAM id="OSC2_TYPE" value="0"/>
+  <PARAM id="OSC_MIX" value="0.0"/>
+  <PARAM id="OSC_DETUNE" value="0.0"/>
+  
+  <!-- Light unison for subtle width -->
+  <PARAM id="UNISON_VOICES" value="3"/>
+  <PARAM id="UNISON_SPREAD" value="0.1"/>
+  
+  <!-- HEAVY FM at ratio 7 = metallic bells -->
+  <PARAM id="FM_AMOUNT" value="0.6"/>
+  <PARAM id="FM_RATIO" value="7.0"/>
+  
+  <!-- NO ring mod, NO wavefold - pure FM -->
+  <PARAM id="RING_MOD_AMOUNT" value="0.0"/>
+  <PARAM id="WAVEFOLD_AMOUNT" value="0.0"/>
+  
+  <!-- WIDE OPEN filter - let FM shine -->
+  <PARAM id="FILTER_CUTOFF" value="12000"/>
+  <PARAM id="FILTER_RESONANCE" value="0.3"/>
+  <PARAM id="FILTER_ENV_AMOUNT" value="0.1"/>
+  <PARAM id="FILTER_ENABLED" value="1"/>
+  
+  <!-- SLOW ethereal swell -->
+  <PARAM id="ATTACK" value="2.0"/>
+  <PARAM id="DECAY" value="1.5"/>
+  <PARAM id="SUSTAIN" value="0.7"/>
+  <PARAM id="RELEASE" value="5.0"/>
+  
+  <PARAM id="FILTER_ATTACK" value="0.3"/>
+  <PARAM id="FILTER_DECAY" value="1.0"/>
+  <PARAM id="FILTER_SUSTAIN" value="0.8"/>
+  <PARAM id="FILTER_RELEASE" value="4.0"/>
+  
+  <!-- PRISTINE - no distortion -->
+  <PARAM id="DRIVE" value="0.0"/>
+  <PARAM id="SATURATION_TYPE" value="0"/>
+  <PARAM id="BITCRUSH" value="16"/>
+  <PARAM id="SAMPLE_RATE_REDUCTION" value="1"/>
+  
+  <!-- LFO on FM = evolving bell harmonics -->
+  <PARAM id="LFO_RATE" value="0.08"/>
+  <PARAM id="LFO_DEPTH" value="0.2"/>
+  <PARAM id="LFO_TARGET" value="3"/>
+  <PARAM id="LFO_ENABLED" value="1"/>
+  <PARAM id="CHAOS_AMOUNT" value="0.08"/>
+  
+  <!-- Shimmer chorus -->
+  <PARAM id="CHORUS_DEPTH" value="0.4"/>
+  <PARAM id="CHORUS_RATE" value="0.6"/>
+  <PARAM id="CHORUS_ENABLED" value="1"/>
+  
+  <!-- Long ethereal delay -->
+  <PARAM id="DELAY_MIX" value="0.4"/>
+  <PARAM id="DELAY_TIME" value="0.666"/>
+  <PARAM id="DELAY_FEEDBACK" value="0.65"/>
+  <PARAM id="DELAY_PINGPONG" value="1"/>
+  <PARAM id="DELAY_ENABLED" value="1"/>
+  
+  <!-- MASSIVE infinite reverb -->
+  <PARAM id="REVERB_MIX" value="0.75"/>
+  <PARAM id="REVERB_SIZE" value="0.98"/>
+  <PARAM id="REVERB_DECAY" value="0.95"/>
+  <PARAM id="REVERB_PREDELAY" value="60.0"/>
+  <PARAM id="REVERB_DAMPING" value="0.2"/>
+  <PARAM id="REVERB_WIDTH" value="1.0"/>
+  <PARAM id="REVERB_ENABLED" value="1"/>
+  
+  <PARAM id="VOLUME" value="0.4"/>
+  <PARAM id="GHOST_INTENSITY" value="0.0"/>
+</PRESET>
