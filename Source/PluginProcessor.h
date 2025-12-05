@@ -15,6 +15,8 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <juce_dsp/juce_dsp.h>
+#include "EffectsProcessor.h"
+#include "PinkNoiseEngine.h"
 
 class MoogVSTAudioProcessor : public juce::AudioProcessor
 {
@@ -50,14 +52,41 @@ public:
 
     // Audio buffer for visualization
     juce::AudioBuffer<float>& getVisualizationBuffer() { return visualizationBuffer; }
+    
+    // Preset management
+    void loadPreset(const juce::File& presetFile);
+    void savePreset(const juce::File& presetFile);
+    juce::Array<juce::File> getAvailablePresets();
+    juce::File getPresetsFolder();
+    
+    // Mood system
+    void applyMoodOverrides(const juce::String& moodName);
+    void checkAndApplyMood();
 
 private:
     juce::AudioBuffer<float> visualizationBuffer;
     juce::Synthesiser synth;
     juce::AudioProcessorValueTreeState apvts;
     juce::MidiMessageCollector midiCollector;
+    
+    // Global effects processor (Delay, Chorus, Reverb - applied AFTER all voices)
+    EffectsProcessor globalEffects;
+    
+    // Pink noise hybrid processor (activated by intensity modes: happy/angry)
+    PinkNoiseEngine pinkNoiseEngine;
+    
+public:
+    // Access to pink noise engine for note events
+    PinkNoiseEngine& getPinkNoiseEngine() { return pinkNoiseEngine; }
+    
+private:
 
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
+    
+    // Mood system storage
+    juce::File currentPresetFile;
+    std::unique_ptr<juce::XmlElement> currentPresetXml;
+    float lastGhostIntensity = -1.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MoogVSTAudioProcessor)
 };

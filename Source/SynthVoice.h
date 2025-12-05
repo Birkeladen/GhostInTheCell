@@ -1,13 +1,41 @@
+/*
+  ==============================================================================
+    SynthVoice.h
+    
+    Main synthesizer voice that routes to different synthesis engines.
+    The engine type is selected by presets via the SYNTH_MODE parameter.
+  ==============================================================================
+*/
+
 #pragma once
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_dsp/juce_dsp.h>
-#include "MoogLadderFilter.h"
+#include "SynthEngines.h"
+#include "SubtractiveSynthEngine.h"
+#include "HammondB3Engine.h"
+#include "PluckEngine.h"
+
+// Forward declaration
+class MoogVSTAudioProcessor;
 
 class SynthVoice : public juce::SynthesiserVoice
 {
 public:
+    // Engine type constants
+    static constexpr int ENGINE_SUBTRACTIVE = 0;
+    static constexpr int ENGINE_HAMMOND_B3 = 1;
+    static constexpr int ENGINE_GRAND_PIANO = 2;
+    static constexpr int ENGINE_HYBRID = 3;
+    
+    // Polyphony scaling (1/8 for 8 voices)
+    static constexpr float POLYPHONY_SCALE = 0.125f;
+    
     SynthVoice(juce::AudioProcessorValueTreeState& apvts);
+    ~SynthVoice() override = default;
+    
+    // Set processor reference for PinkNoiseEngine access
+    void setProcessorRef(MoogVSTAudioProcessor* proc) { processorRef = proc; }
     
     bool canPlaySound(juce::SynthesiserSound*) override;
     void startNote(int midiNoteNumber, float velocity, juce::SynthesiserSound*, int) override;
@@ -16,18 +44,28 @@ public:
     void controllerMoved(int controllerNumber, int newControllerValue) override;
     void renderNextBlock(juce::AudioBuffer<float>&, int startSample, int numSamples) override;
     
+    using juce::SynthesiserVoice::renderNextBlock;
+    
     void prepareToPlay(double sampleRate, int samplesPerBlock, int numChannels);
-
-    // Quick toggle to bypass heavy effects for debugging/temporary builds
-    void setBypassEffects(bool shouldBypass) { bypassEffects = shouldBypass; }
 
 private:
     juce::AudioProcessorValueTreeState& apvts;
+    MoogVSTAudioProcessor* processorRef;
     
+    // Synthesis engines
+    SubtractiveSynthEngine subtractiveEngine;
+    HammondB3Engine hammondEngine;
+    PluckEngine pluckEngine;
+    
+    // Current engine selection (from SYNTH_MODE parameter)
+    // 0 = Subtractive, 1 = Hammond B3, 2 = Hybrid
+    int currentEngineType = 0;
+    
+    // Voice state
     double currentAngle = 0.0;
     double angleDelta = 0.0;
-    double level = 0.0;
-    double frequency = 0.0;
+    double frequency = 440.0;
+    float level = 0.0f;
     double sampleRate = 44100.0;
     
     // Amp envelope
@@ -38,42 +76,11 @@ private:
     juce::ADSR filterAdsr;
     juce::ADSR::Parameters filterAdsrParams;
     
-    // Moog ladder filter
-    MoogLadderFilter moogFilter;
-
-    // Bypass flag: when true, skip EQ/filter/spectral effects for a simple signal path
-    bool bypassEffects = false;
-
-    // INSANE MODULATION
-    double lfoPhase = 0.0;
-    double lfoPhase2 = 0.0;
-    double chaosPhase = 0.0;
+    // Per-voice filter (LFO/Delay/Reverb are now global in PluginProcessor)
+    juce::dsp::StateVariableTPTFilter<float> voiceFilterL, voiceFilterR;
+    float filterCutoff = 20000.0f;
+    float filterResonance = 0.707f;
+    
     juce::Random random;
-    
-    // Delay buffer for ghostly echoes
-    std::vector<float> delayBuffer;
-    int delayWritePos = 0;
-    
-    // Shimmer/pitch shift buffer
-    std::vector<float> shimmerBuffer;
-    int shimmerWritePos = 0;
-    float shimmerReadPos = 0.0f;
-    
-    // Sample and hold for glitchy effects
-    float sampleHoldValue = 0.0f;
-    int sampleHoldCounter = 0;
-
-    // New: Pitch EQ (peak filters to pull pitched content out of white noise)
-    // 3x narrow peak filters (fundamental + two partials) + low/high shelves to attenuate other frequencies
-    juce::dsp::ProcessorChain<
-        juce::dsp::IIR::Filter<float>,
-        juce::dsp::IIR::Filter<float>,
-        juce::dsp::IIR::Filter<float>,
-        juce::dsp::IIR::Filter<float>,
-        juce::dsp::IIR::Filter<float>
-    > pitchEQChain;
-
-    // New helpers
-    float getNoiseSample(); // White noise source
-    void updatePitchEQ(double baseFreq); // Configure peak filters at fundamental + harmonics
 };
+
